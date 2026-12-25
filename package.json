@@ -1,0 +1,31 @@
+{
+  "name": "corridor-compass",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo: guides guests along a long, uniform hotel corridor (fictional sample data).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0",
+    "vitest": "^3.0.0",
+    "wrangler": "^3.100.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
