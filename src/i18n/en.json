@@ -113,5 +113,19 @@
   "error.DUPLICATE_ROOM_NUMBER": "This room number is already used on this floor.",
   "error.CSRF_FAILED": "The form expired. Reload the page and try again.",
   "error.REJECTED": "The request was rejected.",
-  "error.WRITE_FAILED": "The change could not be saved."
+  "error.WRITE_FAILED": "The change could not be saved.",
+  "home.intro": "A demo of a sample corridor. Open a bay sign to see the guest screen for that bay, as if you had just scanned its code.",
+  "home.plan": "Sample corridor plan, second floor",
+  "home.elevatorHall": "Elevator hall",
+  "home.exit": "Exit",
+  "home.bayLink": "Open the sign for {name}",
+  "home.about": "About this demo",
+  "home.endDemo": "End demo",
+  "home.endDemoHelp": "Ends this demo and removes all of its data now.",
+  "about.title": "About",
+  "about.purpose": "Corridor Compass helps guests find their way along a long, uniform hotel corridor. Each bay has a sign with a code. Scanning the code shows where you are, how to reach a room, and the nearest available exit.",
+  "about.notReplacement": "This software does not replace legally required emergency lighting or evacuation route maps. Follow the emergency lighting and staff instructions.",
+  "about.fictional": "The sample corridor, its room numbers, and its names are fictional.",
+  "about.reset": "All data is removed every day at 03:00 JST, including open demo sessions.",
+  "about.back": "Back to the demo"
 }
