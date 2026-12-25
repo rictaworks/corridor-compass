@@ -47,11 +47,12 @@ interface SampleCorridor {
   readonly edges: ReadonlyArray<{ id: string; floor_id: string; from_node_id: string; to_node_id: string; length_m: number; bearing_deg: number; bays_crossed: number }>;
   readonly rooms: ReadonlyArray<{ id: string; node_id: string; room_number: string; side: string; sort_order: number }>;
   readonly landmarks: ReadonlyArray<{ id: string; node_id: string; name: string }>;
+  readonly markers: ReadonlyArray<{ id: string; node_id: string; facing_deg: number; retired: number }>;
   readonly exit_statuses: ReadonlyArray<{ node_id: string; available: number; changed_at: number }>;
 }
 
 // Every row ID is global (primary key), so the template IDs are replaced with new random IDs.
-function copyStatements(d1: D1Database, sessionId: string): D1PreparedStatement[] {
+function copyStatements(d1: D1Database, sessionId: string, now: number): D1PreparedStatement[] {
   const sample = sampleJson as unknown as SampleCorridor;
   const ids = new Map<string, string>();
   const idFor = (templateId: string): string => {
@@ -94,6 +95,14 @@ function copyStatements(d1: D1Database, sessionId: string): D1PreparedStatement[
       d1.prepare("INSERT INTO landmark (id, owner_session_id, node_id, name) VALUES (?, ?, ?, ?)").bind(idFor(l.id), sessionId, idFor(l.node_id), l.name),
     );
   }
+  for (const m of sample.markers) {
+    // Marker IDs are fresh random values per session: they go into QR codes and are never reused.
+    statements.push(
+      d1
+        .prepare("INSERT INTO marker (id, owner_session_id, node_id, facing_deg, retired, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(newSecret(16), sessionId, idFor(m.node_id), m.facing_deg, m.retired, now),
+    );
+  }
   for (const s of sample.exit_statuses) {
     statements.push(
       d1
@@ -110,7 +119,7 @@ export async function createSession(d1: D1Database, now: number): Promise<Sessio
     d1
       .prepare("INSERT INTO session (id, csrf_token, created_at, last_seen_at) VALUES (?, ?, ?, ?)")
       .bind(session.id, session.csrfToken, session.createdAt, session.lastSeenAt),
-    ...copyStatements(d1, session.id),
+    ...copyStatements(d1, session.id, now),
   ]);
   return session;
 }
