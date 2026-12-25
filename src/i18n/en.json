@@ -1,0 +1,57 @@
+{
+  "app.name": "Corridor Compass",
+  "app.demoNotice": "Demo only. The sample corridor is fictional, and all data is reset every day at 03:00 JST.",
+
+  "safety.notice": "Follow the emergency lighting and staff instructions.",
+
+  "marker.title": "You are here",
+  "marker.floor": "Floor",
+  "marker.bay": "Bay",
+  "marker.left": "Left side",
+  "marker.right": "Right side",
+  "marker.noRooms": "No rooms listed",
+  "marker.landmarks": "Landmarks here",
+  "marker.exit.title": "Nearest exit",
+  "marker.exit.unavailable": "No exit is available from here.",
+  "marker.roomForm.label": "Room number",
+  "marker.roomForm.submit": "Find room",
+  "marker.routeLink": "Go to a room or the elevator",
+
+  "route.title": "Route",
+  "route.back": "Back to location",
+  "route.elevator.title": "Route to the elevator hall",
+  "route.room.title": "Route to a room",
+  "route.result.none": "No route to show.",
+
+  "floor.preparing": "This floor's guidance is being prepared.",
+
+  "error.MARKER_NOT_FOUND": "This sign is not recognized. Ask staff for help.",
+  "error.MARKER_RETIRED": "This sign is no longer in use. Ask staff for help.",
+  "error.MARKER_ORPHANED": "This sign is not placed on the plan. Ask staff for help.",
+  "error.MARKER_ORIENTATION_INVALID": "This sign's direction is not set. Ask staff for help.",
+  "error.EMPTY_INPUT": "Enter a room number.",
+  "error.INVALID_FORMAT": "That is not a valid room number.",
+  "error.ROOM_NOT_FOUND": "Room not found. Check the number and try again.",
+  "error.ROOM_AMBIGUOUS": "This room number matches more than one room. Ask staff for help.",
+  "error.NO_ROUTE": "No route is available from here. Ask staff for help.",
+  "error.NO_ELEVATOR_HALL": "No elevator hall is registered on this floor.",
+  "error.EXIT_UNAVAILABLE": "No exit is available from here.",
+  "error.PATH_REVERSAL": "The route could not be shown. Ask staff for help.",
+  "error.FLOOR_UNAVAILABLE": "This floor's guidance is being prepared.",
+
+  "part.FIRST_STEP": "Stand facing the sign, then go {direction}.",
+  "part.STRAIGHT": "Pass {bays} bays, about {meters} m.",
+  "part.TURN": "Turn {direction}.",
+  "part.LANDMARK": "Pass: {name}",
+  "part.ROOM": "The room is on the {side} side, {bayName}.",
+  "part.SAME_BAY": "The room is on the {side} side of this bay.",
+  "part.FLOOR_CHANGE": "Go to {floor}.",
+  "part.EXIT": "Go to the exit.",
+  "part.LAST_CHANGED": "Availability last changed at {time}.",
+  "part.ELEVATOR_HALL": "Elevator hall.",
+
+  "direction.left": "left",
+  "direction.right": "right",
+  "side.left": "left",
+  "side.right": "right"
+}
