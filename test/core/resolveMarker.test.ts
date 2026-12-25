@@ -9,7 +9,7 @@ describe("resolveMarker (6.2)", () => {
     if (!result.ok) return;
     expect(result.value.markerId).toBe("M-1");
     expect(result.value.nodeId).toBe("n-b01");
-    expect(result.value.facingDeg).toBe(180);
+    expect(result.value.facingDeg).toBe(270);
     expect(result.value.bayName).toBe("Bay 01");
     expect(result.value.floorId).toBe("f-2f");
   });
