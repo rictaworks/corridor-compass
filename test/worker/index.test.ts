@@ -18,10 +18,11 @@ afterEach(() => {
 });
 
 describe("worker entry", () => {
-  it("answers GET / with status 200 and body ok", async () => {
+  it("answers GET / with status 200 and the Demo Home page", async () => {
     const response = await app.request("/", {}, env);
     expect(response.status).toBe(200);
-    expect(await response.text()).toBe("ok");
+    expect(response.headers.get("content-type") ?? "").toContain("text/html");
+    expect(await response.text()).toContain("Corridor Compass");
   });
 
   it("returns 404 for unknown paths", async () => {
