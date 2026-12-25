@@ -53,6 +53,14 @@ export interface Marker {
   readonly retired: boolean;
 }
 
+export interface Inspection {
+  readonly id: string;
+  readonly nodeId: string;
+  readonly lighting: "normal" | "dimmed";
+  readonly visibility: "visible" | "partial" | "not_visible";
+  readonly inspectedAt: number;
+}
+
 export interface ExitStatus {
   readonly nodeId: string;
   readonly available: boolean;
