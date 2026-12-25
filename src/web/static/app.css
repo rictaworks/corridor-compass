@@ -93,3 +93,76 @@ h2 {
 a {
   color: #0b4f8a;
 }
+
+/* Honeypot field: off-screen for people, present in the form for bots (requirements.md 9.2). */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Staff screens */
+.staff-nav a {
+  margin-right: 0.75rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid #cfcfcf;
+  vertical-align: middle;
+}
+
+form.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 28rem;
+}
+
+form.inline {
+  display: inline;
+}
+
+select,
+input[type="number"] {
+  font-size: 1.125rem;
+  padding: 0.4rem;
+  border: 2px solid #1a1a1a;
+  border-radius: 0.25rem;
+}
+
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.marker-card {
+  border: 1px solid #1a1a1a;
+  padding: 0.75rem;
+  break-inside: avoid;
+}
+
+.marker-card svg {
+  width: 100%;
+  height: auto;
+}
+
+@media print {
+  .staff-nav,
+  nav,
+  button,
+  form {
+    display: none;
+  }
+}

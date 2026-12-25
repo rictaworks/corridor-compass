@@ -27,6 +27,7 @@ export type AppEnv = { Bindings: Env; Variables: AppVariables };
 
 export const COOKIE_NAME = "__Host-sid";
 const CSRF_HEADER = "x-csrf-token";
+export const CSRF_FIELD = "_csrf";
 const WRITE_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 const cookieOptions = { httpOnly: true, secure: true, sameSite: "Lax" as const, path: "/" };
@@ -82,10 +83,13 @@ export const guardWrites: MiddlewareHandler<AppEnv> = async (c, next) => {
     return;
   }
   const session = c.get("session");
-  if (!verifyCsrf(c.req.header(CSRF_HEADER), session.csrfToken)) {
+  const body = await readBody(c);
+  // HTML forms send the token as the _csrf field; scripts send the x-csrf-token header.
+  const formToken = typeof body[CSRF_FIELD] === "string" ? (body[CSRF_FIELD] as string) : undefined;
+  const provided = c.req.header(CSRF_HEADER) ?? formToken;
+  if (!verifyCsrf(provided, session.csrfToken)) {
     return c.json({ error: "CSRF_FAILED" }, 403);
   }
-  const body = await readBody(c);
   if (honeypotTripped(body)) {
     return c.json({ error: "REJECTED" }, 403);
   }

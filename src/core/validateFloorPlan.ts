@@ -70,12 +70,10 @@ export function validateFloorPlan(plan: FloorPlan): Defect[] {
     if (marker.retired) continue;
     const node = nodeById.get(marker.nodeId);
     if (!node) continue;
-    const outward = plan.edges
-      .filter((e) => e.fromNodeId === node.id || e.toNodeId === node.id)
-      .map((e) => (e.fromNodeId === node.id ? normalizeDeg(e.bearingDeg) : oppositeDeg(e.bearingDeg)));
-    if (outward.length === 0) continue; // An isolated node is already reported above.
-    const anyValid = outward.some((dir) => firstStepTurn(marker.facingDeg, dir).ok);
-    if (!anyValid) defects.push({ code: "MARKER_ORIENTATION_INVALID", subjectId: marker.id, floorId: node.floorId });
+    if (outwardDirections(node.id, plan).length === 0) continue; // An isolated node is already reported above.
+    if (!markerOrientationOk(marker.facingDeg, node.id, plan)) {
+      defects.push({ code: "MARKER_ORIENTATION_INVALID", subjectId: marker.id, floorId: node.floorId });
+    }
   }
 
   // 6. Edges whose stored bearing is off from their coordinates by 45 degrees or more.
@@ -91,6 +89,20 @@ export function validateFloorPlan(plan: FloorPlan): Defect[] {
   }
 
   return defects;
+}
+
+// Directions a walker can take away from a node along its edges.
+export function outwardDirections(nodeId: string, plan: FloorPlan): number[] {
+  return plan.edges
+    .filter((e) => e.fromNodeId === nodeId || e.toNodeId === nodeId)
+    .map((e) => (e.fromNodeId === nodeId ? normalizeDeg(e.bearingDeg) : oppositeDeg(e.bearingDeg)));
+}
+
+// A marker's facing is valid when at least one corridor leaves its node at a right angle to it (6.6 step 4).
+// A node with no edges cannot be checked and is not valid.
+export function markerOrientationOk(facingDeg: number, nodeId: string, plan: FloorPlan): boolean {
+  const outward = outwardDirections(nodeId, plan);
+  return outward.some((dir) => firstStepTurn(facingDeg, dir).ok);
 }
 
 // requirements.md 6.11 step 7 and 8.3: a floor with any defect stops guest guidance.
