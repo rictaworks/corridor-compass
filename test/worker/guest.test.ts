@@ -44,6 +44,7 @@ describe("marker page (G-01, G-05, 10.1)", () => {
     const html = await response.text();
     expect(html).toContain("2F");
     expect(html).toContain("Bay 01");
+    expect(html).not.toContain("Bay Bay");
     expect(html).toContain("201");
     expect(html).toContain("202");
     expect(html).toContain("Nearest exit");
