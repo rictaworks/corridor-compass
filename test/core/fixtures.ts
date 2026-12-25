@@ -1,9 +1,9 @@
 import type { FloorPlan } from "../../src/core/types";
 
 // A small plan used by the Domain Core tests.
-// Corridor runs north (bearing 0) from the elevator hall at y=0 to bay 02 at y=10.
-// Floor 2F only. Marker M-1 faces north-to-south at bay 01 (facing 180: reader faces south
-// toward the corridor, so the corridor runs to the reader's left/right).
+// Corridor runs north (bearing 0) from the elevator hall at y=0 to the north exit at y=15.
+// Marker M-1 sits at bay 01 and faces west (270): perpendicular to the corridor,
+// so the corridor runs to the reader's left and right (requirements.md 6.6 step 4).
 export function samplePlan(overrides: Partial<FloorPlan> = {}): FloorPlan {
   return {
     floors: [{ id: "f-2f", label: "2F", sortOrder: 2 }],
@@ -25,9 +25,9 @@ export function samplePlan(overrides: Partial<FloorPlan> = {}): FloorPlan {
     ],
     landmarks: [],
     markers: [
-      { id: "M-1", nodeId: "n-b01", facingDeg: 180, retired: false },
-      { id: "M-RETIRED", nodeId: "n-b01", facingDeg: 180, retired: true },
-      { id: "M-ORPHAN", nodeId: "n-missing", facingDeg: 180, retired: false },
+      { id: "M-1", nodeId: "n-b01", facingDeg: 270, retired: false },
+      { id: "M-RETIRED", nodeId: "n-b01", facingDeg: 270, retired: true },
+      { id: "M-ORPHAN", nodeId: "n-missing", facingDeg: 270, retired: false },
     ],
     exitStatuses: [{ nodeId: "n-exit-n", available: true, changedAt: 0 }],
     ...overrides,
