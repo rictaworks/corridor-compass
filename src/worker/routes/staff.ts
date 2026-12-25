@@ -14,8 +14,8 @@ import { renderError } from "../render/text";
 import { escapeHtml, page } from "../render/html";
 import { bayOptions, csrfFields, defectLines, floorSummary, markerRow, nav, printedAt, summaryTable } from "../render/staff";
 
-// Staff screens and APIs (requirements.md 5.2, 10.1, 10.2). The demo does not authenticate staff
-// (requirements.md 11.2): every change is limited to the caller's own session rows.
+// Staff screens and APIs (instructions.md 5.2, 10.1, 10.2). The demo does not authenticate staff
+// (instructions.md 11.2): every change is limited to the caller's own session rows.
 
 const LIGHTING = new Set(["normal", "dimmed"]);
 const VISIBILITY = new Set(["visible", "partial", "not_visible"]);

@@ -26,7 +26,7 @@ function insertNode(id: string, kind: string, bayName: string | null) {
 }
 
 describe("D1 schema (migrations/0001_init.sql)", () => {
-  it("creates every table from requirements.md section 12", () => {
+  it("creates every table from instructions.md section 12", () => {
     const names = db
       .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
       .all()

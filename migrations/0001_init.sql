@@ -1,4 +1,4 @@
--- D1 schema for corridor-compass (requirements.md section 12).
+-- D1 schema for corridor-compass (instructions.md section 12).
 -- Every table except session carries owner_session_id. All reads and writes
 -- are scoped to the caller's session at the application layer.
 -- All data is removed daily at 03:00 JST by the Cron Trigger (issue #6).

@@ -1,4 +1,4 @@
-// HTML helpers. Every value from data or input goes through escapeHtml (requirements.md 11.3).
+// HTML helpers. Every value from data or input goes through escapeHtml (instructions.md 11.3).
 
 const ESCAPES: Readonly<Record<string, string>> = {
   "&": "&amp;",

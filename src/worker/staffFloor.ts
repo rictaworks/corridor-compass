@@ -6,7 +6,7 @@ import { newSecret } from "./session";
 
 // S-01: register and update floor-plan rows. Rows are never deleted here, because deleting a
 // node would cascade to its markers. Every row is referenced by ID and must belong to the
-// caller's session (requirements.md 11.3). A missing or foreign ID answers NOT_FOUND.
+// caller's session (instructions.md 11.3). A missing or foreign ID answers NOT_FOUND.
 
 export type WriteOutcome = { ok: true } | { ok: false; status: 404 | 409 | 422 | 500; error: string };
 

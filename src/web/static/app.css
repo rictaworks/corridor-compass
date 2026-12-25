@@ -1,4 +1,4 @@
-/* Corridor Compass: guest and staff screens. Text contrast is at least 4.5:1 (requirements.md 7). */
+/* Corridor Compass: guest and staff screens. Text contrast is at least 4.5:1 (instructions.md 7). */
 :root {
   color-scheme: light;
 }
@@ -94,7 +94,7 @@ a {
   color: #0b4f8a;
 }
 
-/* Honeypot field: off-screen for people, present in the form for bots (requirements.md 9.2). */
+/* Honeypot field: off-screen for people, present in the form for bots (instructions.md 9.2). */
 .hp {
   position: absolute;
   left: -10000px;
