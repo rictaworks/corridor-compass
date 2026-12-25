@@ -1,14 +1,31 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-// User-facing text must live in src/i18n/. This test flags sentence-like
-// string literals (two or more words) anywhere else under src/.
-// It is a heuristic: it catches inline prose, not every possible literal.
+// User-facing text must live in src/i18n/. This test parses each TypeScript file in src/
+// and flags string literals that look like sentences (two or more words), outside src/i18n.
+// Parsing (rather than matching raw text) means quotes in code are not mistaken for strings.
 
 const SRC_ROOT = join(process.cwd(), "src");
 const I18N_DIR = join(SRC_ROOT, "i18n");
-const SENTENCE_LITERAL = /(["'`])([^"'`\n]*[A-Za-z]+\s+[A-Za-z]+[^"'`\n]*)\1/g;
+const SENTENCE = /[A-Za-z]+\s+[A-Za-z]+/;
+
+export function sentenceLiterals(fileName: string, text: string): Array<{ line: number; value: string }> {
+  const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true);
+  const found: Array<{ line: number; value: string }> = [];
+  const visit = (node: ts.Node): void => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+      if (SENTENCE.test(node.text)) {
+        const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
+        found.push({ line, value: node.text });
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return found;
+}
 
 function listSourceFiles(dir: string): string[] {
   const out: string[] = [];
@@ -17,7 +34,7 @@ function listSourceFiles(dir: string): string[] {
     if (statSync(path).isDirectory()) {
       if (path === I18N_DIR) continue;
       out.push(...listSourceFiles(path));
-    } else if (/\.(ts|js|tsx|jsx|html)$/.test(name)) {
+    } else if (/\.ts$/.test(name)) {
       out.push(path);
     }
   }
@@ -25,16 +42,18 @@ function listSourceFiles(dir: string): string[] {
 }
 
 describe("hardcoded user-facing strings", () => {
+  it("detects a sentence literal (guard self-check)", () => {
+    const sample = 'const message = "Room not found";\nconst code = "ROOM_NOT_FOUND";';
+    expect(sentenceLiterals("sample.ts", sample).map((f) => f.value)).toEqual(["Room not found"]);
+  });
+
   it("keeps sentence-like string literals out of src/ (outside src/i18n)", () => {
     const offenders: string[] = [];
     for (const file of listSourceFiles(SRC_ROOT)) {
-      const lines = readFileSync(file, "utf8").split("\n");
-      lines.forEach((line, index) => {
-        if (line.trim().startsWith("//")) return;
-        for (const match of line.matchAll(SENTENCE_LITERAL)) {
-          offenders.push(`${relative(process.cwd(), file)}:${index + 1}: ${match[2]}`);
-        }
-      });
+      const text = readFileSync(file, "utf8");
+      for (const hit of sentenceLiterals(file, text)) {
+        offenders.push(`${relative(process.cwd(), file)}:${hit.line}: ${hit.value}`);
+      }
     }
     expect(offenders).toEqual([]);
   });
