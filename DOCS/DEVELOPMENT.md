@@ -44,3 +44,9 @@ The guard refuses secret-like files and runs lint, type check, and tests. It doe
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs install, lint, type check, test, and build on every pull request and on pushes to `main`.
+
+## Database (D1)
+
+- The schema is in `migrations/`. Apply it to the local database with `npx wrangler d1 migrations apply corridor-compass --local`.
+- Deployment needs the real D1 database ID in `wrangler.toml` in place of `REPLACE_WITH_D1_DATABASE_ID`. Create the database in Cloudflare and copy its ID. Do not commit account secrets.
+- All rows are removed every day at UTC 18:00 (JST 03:00) by the Cron Trigger in `wrangler.toml`.

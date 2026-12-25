@@ -10,13 +10,16 @@ import { describe, expect, it } from "vitest";
 const SRC_ROOT = join(process.cwd(), "src");
 const I18N_DIR = join(SRC_ROOT, "i18n");
 const SENTENCE = /[A-Za-z]+\s+[A-Za-z]+/;
+// Uppercase SQL statements are code, not user-facing text. The match is case-sensitive,
+// so ordinary prose such as "Select a bay" is still flagged.
+const SQL_STATEMENT = /^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|PRAGMA|BEGIN|COMMIT|ROLLBACK)\b/;
 
 export function sentenceLiterals(fileName: string, text: string): Array<{ line: number; value: string }> {
   const source = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, true);
   const found: Array<{ line: number; value: string }> = [];
   const visit = (node: ts.Node): void => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
-      if (SENTENCE.test(node.text)) {
+      if (SENTENCE.test(node.text) && !SQL_STATEMENT.test(node.text)) {
         const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
         found.push({ line, value: node.text });
       }
@@ -45,6 +48,11 @@ describe("hardcoded user-facing strings", () => {
   it("detects a sentence literal (guard self-check)", () => {
     const sample = 'const message = "Room not found";\nconst code = "ROOM_NOT_FOUND";';
     expect(sentenceLiterals("sample.ts", sample).map((f) => f.value)).toEqual(["Room not found"]);
+  });
+
+  it("still flags prose that starts with a word like Select", () => {
+    const sample = 'const label = "Select a bay";\nconst sql = "SELECT id FROM node";';
+    expect(sentenceLiterals("sample.ts", sample).map((f) => f.value)).toEqual(["Select a bay"]);
   });
 
   it("keeps sentence-like string literals out of src/ (outside src/i18n)", () => {
