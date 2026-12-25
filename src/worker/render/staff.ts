@@ -1,0 +1,67 @@
+import type { Defect } from "../../core/validateFloorPlan";
+import type { InspectionSummary } from "../../core/summarizeInspections";
+import type { FloorPlan } from "../../core/types";
+import { message, type Messages } from "../i18n";
+import { escapeHtml, formatJst } from "./html";
+
+// HTML builders for the staff screens. Values are escaped; forms carry the CSRF token and the honeypot.
+
+export function csrfFields(csrfToken: string, dict: Messages): string {
+  return `<input type="hidden" name="_csrf" value="${escapeHtml(csrfToken)}">
+<p class="hp" aria-hidden="true"><label>${escapeHtml(message(dict, "staff.honeypot.label"))} <input name="website" tabindex="-1" autocomplete="off"></label></p>`;
+}
+
+export function nav(dict: Messages): string {
+  const links = [
+    ["/staff/floor", "staff.nav.floor"],
+    ["/staff/markers", "staff.nav.markers"],
+    ["/staff/exits", "staff.nav.exits"],
+    ["/staff/inspection", "staff.nav.inspection"],
+  ] as const;
+  return `<nav class="staff-nav">${links.map(([href, key]) => `<a href="${href}">${escapeHtml(message(dict, key))}</a>`).join(" ")}</nav>`;
+}
+
+export function defectLines(defects: readonly Defect[], dict: Messages): string {
+  if (defects.length === 0) return `<p>${escapeHtml(message(dict, "staff.floor.noDefects"))}</p>`;
+  const items = defects.map((d) => `<li>${escapeHtml(message(dict, `defect.${d.code}`, { subject: d.subjectId }))}</li>`);
+  return `<ul class="defects">${items.join("")}</ul>`;
+}
+
+export function floorSummary(plan: FloorPlan, dict: Messages): string {
+  return `<dl class="counts">
+<dt>${escapeHtml(message(dict, "staff.floor.nodes"))}</dt><dd>${plan.nodes.length}</dd>
+<dt>${escapeHtml(message(dict, "staff.floor.edges"))}</dt><dd>${plan.edges.length}</dd>
+<dt>${escapeHtml(message(dict, "staff.floor.rooms"))}</dt><dd>${plan.rooms.length}</dd>
+</dl>`;
+}
+
+export function markerRow(
+  id: string,
+  bayName: string,
+  facingDeg: number,
+  retired: boolean,
+  csrf: string,
+  dict: Messages,
+): string {
+  const status = retired ? message(dict, "staff.markers.status.retired") : message(dict, "staff.markers.status.live");
+  const action = retired
+    ? ""
+    : `<form method="post" action="/staff/markers/${escapeHtml(id)}/retire" class="inline">${csrfFields(csrf, dict)}<button type="submit">${escapeHtml(message(dict, "staff.markers.retire"))}</button></form>`;
+  return `<tr><td>${escapeHtml(bayName)}</td><td>${facingDeg}</td><td>${escapeHtml(status)}</td><td>${action}</td></tr>`;
+}
+
+export function bayOptions(bays: ReadonlyArray<{ id: string; bayName: string }>): string {
+  return bays.map((b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.bayName)}</option>`).join("");
+}
+
+export function summaryTable(rows: readonly InspectionSummary[], bayName: (id: string) => string, dict: Messages): string {
+  if (rows.length === 0) return `<p>${escapeHtml(message(dict, "staff.inspection.none"))}</p>`;
+  const body = rows
+    .map((r) => `<tr><td>${escapeHtml(bayName(r.nodeId))}</td><td>${escapeHtml(message(dict, `staff.category.${r.category}`))}</td></tr>`)
+    .join("");
+  return `<table><thead><tr><th>${escapeHtml(message(dict, "staff.inspection.bay"))}</th><th>${escapeHtml(message(dict, "staff.inspection.result"))}</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+
+export function printedAt(epochMs: number): string {
+  return formatJst(epochMs);
+}

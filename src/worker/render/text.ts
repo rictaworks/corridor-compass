@@ -32,6 +32,6 @@ export function renderParts(parts: readonly InstructionPart[], dict: Messages): 
   });
 }
 
-export function renderError(code: ErrorCode | "FLOOR_UNAVAILABLE", dict: Messages): string {
+export function renderError(code: ErrorCode | "FLOOR_UNAVAILABLE" | string, dict: Messages): string {
   return message(dict, `error.${code}`);
 }
