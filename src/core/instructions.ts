@@ -11,6 +11,7 @@ export type InstructionPart =
   | { readonly kind: "SAME_BAY"; readonly value: { readonly side: Side; readonly bayName: string } }
   | { readonly kind: "FLOOR_CHANGE"; readonly value: string }
   | { readonly kind: "EXIT"; readonly value: string }
+  | { readonly kind: "ELEVATOR_HALL" }
   | { readonly kind: "LAST_CHANGED"; readonly value: number };
 
 export interface Path {

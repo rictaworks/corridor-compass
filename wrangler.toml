@@ -4,6 +4,11 @@ compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+# Static files (CSS, and later the bundled icon font). Served before the Worker runs.
+[assets]
+directory = "src/web/static"
+binding = "ASSETS"
+
 # Daily reset at UTC 18:00 = JST 03:00 (requirements.md 14.3).
 [triggers]
 crons = ["0 18 * * *"]

@@ -1,0 +1,95 @@
+/* Corridor Compass: guest and staff screens. Text contrast is at least 4.5:1 (requirements.md 7). */
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.location {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0.25rem 0 1rem;
+}
+
+.rooms dt {
+  font-weight: 700;
+}
+
+.rooms dd {
+  margin: 0 0 0.5rem 0;
+}
+
+.steps {
+  font-size: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.steps li {
+  margin: 0.25rem 0;
+}
+
+.safety {
+  border-left: 0.35rem solid #8a4b00;
+  background: #fff4e0;
+  color: #1a1a1a;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.error {
+  color: #8b0000;
+  font-weight: 700;
+}
+
+.room-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.room-form input {
+  font-size: 1.25rem;
+  padding: 0.5rem;
+  min-width: 10rem;
+  border: 2px solid #1a1a1a;
+  border-radius: 0.25rem;
+}
+
+.room-form button {
+  font-size: 1.125rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #1a1a1a;
+  border-radius: 0.25rem;
+  background: #1a1a1a;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+a {
+  color: #0b4f8a;
+}

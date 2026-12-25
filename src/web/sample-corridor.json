@@ -59,6 +59,18 @@
     { "id": "lm-flower-table", "node_id": "n-b08", "name": "Flower table" },
     { "id": "lm-framed-painting", "node_id": "n-b10", "name": "Framed painting" }
   ],
+  "markers": [
+    { "id": "m-b01", "node_id": "n-b01", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b02", "node_id": "n-b02", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b03", "node_id": "n-b03", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b04", "node_id": "n-b04", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b05", "node_id": "n-b05", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b06", "node_id": "n-b06", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b07", "node_id": "n-b07", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b08", "node_id": "n-b08", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b09", "node_id": "n-b09", "facing_deg": 270, "retired": 0 },
+    { "id": "m-b10", "node_id": "n-b10", "facing_deg": 270, "retired": 0 }
+  ],
   "exit_statuses": [
     { "node_id": "n-exit-s", "available": 1, "changed_at": 0 },
     { "node_id": "n-exit-n", "available": 1, "changed_at": 0 }
