@@ -77,3 +77,9 @@ Thumbs.db
 # --- テスト・カバレッジ ---
 coverage/
 .rspec_status
+
+# --- corridor-compass (Workers) ---
+.dev.vars
+.dev.vars.*
+.wrangler/
+dist/
