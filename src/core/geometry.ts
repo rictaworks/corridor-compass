@@ -25,7 +25,7 @@ export function bearingBetween(from: Pick<Node, "x" | "y">, to: Pick<Node, "x" |
   return normalizeDeg((Math.atan2(dx, dy) * 180) / Math.PI);
 }
 
-// Canonical corridor direction of a floor (requirements.md section 12): from the
+// Canonical corridor direction of a floor (instructions.md section 12): from the
 // node with the lowest sort order to the node with the highest.
 export function canonicalBearing(plan: FloorPlan, floorId: string): number {
   const nodes = plan.nodes

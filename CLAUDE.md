@@ -32,7 +32,7 @@
 
 ## Overview
 
-- Demo edition only (`requirements.md`, the source of truth for scope). Fictional sample corridor, no real facility data.
+- Demo edition only (`instructions.md`, the source of truth for scope). Fictional sample corridor, no real facility data.
 - Guests scan a QR marker at each corridor bay and see their current bay, route to a room, route to an elevator hall, and route to an available exit.
 - Staff edit the floor plan, markers, exit availability, emergency-light inspections, and run defect checks.
 - Data is session-scoped and reset daily at 03:00 JST (Cron Trigger at 18:00 UTC).
@@ -52,13 +52,13 @@
 ## Repository layout
 
 ```text
-src/core/      Domain Core (requirements.md section 6)
+src/core/      Domain Core (instructions.md section 6)
 src/worker/    Hono routes and D1 access
 src/web/       templates and static files
 src/i18n/      en.json
 migrations/    D1 schema
 test/          unit tests for src/core, and PR user-test scripts in test/pr<N>/
-SPEC/          specification (requirements.md is moved here by the environment issue)
+SPEC/          specification and diagrams (reserved)
 ENV/           development and production environment notes (created by the environment issue)
 DOCS/          development principles and test/review checklists
 .claude/agents/ subagent definitions
@@ -86,7 +86,7 @@ Until the environment issue is merged, these commands do not exist. Do not claim
 - Native `alert()`, `confirm()`, `prompt()` are forbidden.
 - Keep the code minimal. Do not add dependencies unless they remove a real maintenance or security cost.
 
-## Domain invariants (from requirements.md section 8)
+## Domain invariants (from instructions.md section 8)
 
 - Left and right are always relative to the marker's facing direction, never compass directions.
 - Room numbers are matched exactly. No prefix or fuzzy matching. Leading zeros are kept.
@@ -110,7 +110,7 @@ Per issue: issue, then setting and coding, then security review, then add/commit
 
 Demo edition skips code-review, audit, security-gate, release and report (see `setup/Claude/ClaudeCode.md`).
 
-1. Read the issue, its dependencies, and `requirements.md`.
+1. Read the issue, its dependencies, and `instructions.md`.
 2. Write failing tests first.
 3. Implement the smallest change that passes.
 4. Run lint, typecheck, test, build. Record results in the PR.

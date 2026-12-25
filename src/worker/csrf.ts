@@ -1,4 +1,4 @@
-// CSRF token check (requirements.md 10.2, 11.3). The token is per session and compared in
+// CSRF token check (instructions.md 10.2, 11.3). The token is per session and compared in
 // constant time. An absent token or an absent session token always fails.
 
 export function verifyCsrf(provided: string | undefined, expected: string): boolean {

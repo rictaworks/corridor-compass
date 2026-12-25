@@ -3,7 +3,7 @@ import type { FloorPlan } from "../../src/core/types";
 // A small plan used by the Domain Core tests.
 // Corridor runs north (bearing 0) from the elevator hall at y=0 to the north exit at y=15.
 // Marker M-1 sits at bay 01 and faces west (270): perpendicular to the corridor,
-// so the corridor runs to the reader's left and right (requirements.md 6.6 step 4).
+// so the corridor runs to the reader's left and right (instructions.md 6.6 step 4).
 export function samplePlan(overrides: Partial<FloorPlan> = {}): FloorPlan {
   return {
     floors: [{ id: "f-2f", label: "2F", sortOrder: 2 }],

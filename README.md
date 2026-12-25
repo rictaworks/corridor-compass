@@ -22,7 +22,7 @@ This software does not replace legally required emergency lighting or evacuation
 - Cloudflare D1 for data
 - Domain logic in `src/core/` as pure TypeScript functions, with no framework or storage dependency
 
-See [requirements.md](requirements.md) for the full specification.
+See [instructions.md](instructions.md) for the full specification.
 
 ## Contact
 

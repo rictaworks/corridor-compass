@@ -36,7 +36,7 @@ export function validateFloorPlan(plan: FloorPlan): Defect[] {
   }
 
   // 2. Bays that cannot reach any exit. Exit availability is ignored here: a closed exit is
-  //    an operational state (requirements.md 6.9), not a defect in the plan.
+  //    an operational state (instructions.md 6.9), not a defect in the plan.
   const exits = plan.nodes.filter((n) => n.kind === "exit");
   const allExitsOpen = { ...plan, exitStatuses: exits.map((e) => ({ nodeId: e.id, available: true, changedAt: 0 })) };
   for (const bay of plan.nodes.filter((n) => n.kind === "bay")) {
@@ -105,7 +105,7 @@ export function markerOrientationOk(facingDeg: number, nodeId: string, plan: Flo
   return outward.some((dir) => firstStepTurn(facingDeg, dir).ok);
 }
 
-// requirements.md 6.11 step 7 and 8.3: a floor with any defect stops guest guidance.
+// instructions.md 6.11 step 7 and 8.3: a floor with any defect stops guest guidance.
 export function floorHasDefects(plan: FloorPlan, floorId: string): boolean {
   return validateFloorPlan(plan).some((d) => d.floorId === floorId);
 }

@@ -15,14 +15,14 @@ import { message, messages } from "../i18n";
 import { renderError, renderParts } from "../render/text";
 import { escapeHtml, page } from "../render/html";
 
-// Guest screens and read-only APIs (requirements.md 5.1, 10.1, 10.2). None of these change state.
+// Guest screens and read-only APIs (instructions.md 5.1, 10.1, 10.2). None of these change state.
 // The room number is read from the request, used for the calculation, and never stored or logged.
 
 type ErrorStatus = 404 | 409 | 422;
 type Failure = { ok: false; status: ErrorStatus; code: ErrorCode | "FLOOR_UNAVAILABLE" };
 type Ready = { ok: true; plan: FloorPlan; markerId: string };
 
-// Trace events carry function names and result kinds only (requirements.md 7).
+// Trace events carry function names and result kinds only (instructions.md 7).
 const traceSink: TraceSink = (event) => {
   console.log(JSON.stringify(event));
 };

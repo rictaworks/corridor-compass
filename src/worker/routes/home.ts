@@ -7,7 +7,7 @@ import { escapeHtml, page } from "../render/html";
 import { csrfFields } from "../render/staff";
 import type { FloorPlan } from "../../core/types";
 
-// Demo Home, About, and the End demo control (requirements.md 10.1, 11.3).
+// Demo Home, About, and the End demo control (instructions.md 10.1, 11.3).
 
 const X = 120;
 const TOP = 40;

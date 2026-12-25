@@ -9,7 +9,7 @@ workers_dev = true
 directory = "src/web/static"
 binding = "ASSETS"
 
-# Daily reset at UTC 18:00 = JST 03:00 (requirements.md 14.3).
+# Daily reset at UTC 18:00 = JST 03:00 (instructions.md 14.3).
 [triggers]
 crons = ["0 18 * * *"]
 

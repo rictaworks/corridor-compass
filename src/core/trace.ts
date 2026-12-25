@@ -1,7 +1,7 @@
 import type { ErrorCode } from "./errors";
 import type { Result } from "./types";
 
-// Tracing (requirements.md section 7). Domain Core functions stay pure: the
+// Tracing (instructions.md section 7). Domain Core functions stay pure: the
 // caller supplies a sink, and traceCall reports entry and exit around a call.
 // Events never carry room numbers or other inputs, only the function name
 // and the result kind.

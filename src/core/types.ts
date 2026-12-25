@@ -1,6 +1,6 @@
 import type { ErrorCode } from "./errors";
 
-// Domain Core model (requirements.md section 15). camelCase, no storage or UI types.
+// Domain Core model (instructions.md section 15). camelCase, no storage or UI types.
 
 export type NodeKind = "bay" | "junction" | "elevator_hall" | "exit";
 export type Side = "left" | "right";

@@ -1,7 +1,7 @@
 import type { D1Database, D1PreparedStatement } from "@cloudflare/workers-types";
 import sampleJson from "../web/sample-corridor.json";
 
-// Session model (requirements.md sections 11.2 to 11.4, 14.3). Pure helpers plus thin D1 access.
+// Session model (instructions.md sections 11.2 to 11.4, 14.3). Pure helpers plus thin D1 access.
 
 export interface SessionRecord {
   readonly id: string;

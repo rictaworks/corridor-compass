@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { markerQrSvg } from "../../src/worker/qr";
 
-describe("markerQrSvg (requirements.md 9.2, 8.8, 11.x marker QR)", () => {
+describe("markerQrSvg (instructions.md 9.2, 8.8, 11.x marker QR)", () => {
   it("returns an SVG image generated inside the Worker", () => {
     const svg = markerQrSvg("AbC_123-xyz");
     expect(svg.startsWith("<svg")).toBe(true);

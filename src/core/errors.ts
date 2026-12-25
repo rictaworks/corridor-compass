@@ -1,4 +1,4 @@
-// Error codes returned by Domain Core (requirements.md sections 6 and 7).
+// Error codes returned by Domain Core (instructions.md sections 6 and 7).
 // Display text is never produced here; the UI maps codes to strings in src/i18n/.
 
 export const ERROR_CODES = [
