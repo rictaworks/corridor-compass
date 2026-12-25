@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "note": "Fictional sample corridor for the demo. All names and room numbers are invented.",
+  "floors": [
+    { "id": "f-2f", "label": "2F", "sort_order": 2 }
+  ],
+  "nodes": [
+    { "id": "n-exit-s", "floor_id": "f-2f", "kind": "exit", "bay_name": null, "x_m": 0, "y_m": -6, "sort_order": 0 },
+    { "id": "n-eh", "floor_id": "f-2f", "kind": "elevator_hall", "bay_name": null, "x_m": 0, "y_m": 0, "sort_order": 1 },
+    { "id": "n-b01", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 01", "x_m": 0, "y_m": 5, "sort_order": 2 },
+    { "id": "n-b02", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 02", "x_m": 0, "y_m": 10, "sort_order": 3 },
+    { "id": "n-b03", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 03", "x_m": 0, "y_m": 15, "sort_order": 4 },
+    { "id": "n-b04", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 04", "x_m": 0, "y_m": 20, "sort_order": 5 },
+    { "id": "n-b05", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 05", "x_m": 0, "y_m": 25, "sort_order": 6 },
+    { "id": "n-b06", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 06", "x_m": 0, "y_m": 30, "sort_order": 7 },
+    { "id": "n-b07", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 07", "x_m": 0, "y_m": 35, "sort_order": 8 },
+    { "id": "n-b08", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 08", "x_m": 0, "y_m": 40, "sort_order": 9 },
+    { "id": "n-b09", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 09", "x_m": 0, "y_m": 45, "sort_order": 10 },
+    { "id": "n-b10", "floor_id": "f-2f", "kind": "bay", "bay_name": "Bay 10", "x_m": 0, "y_m": 50, "sort_order": 11 },
+    { "id": "n-exit-n", "floor_id": "f-2f", "kind": "exit", "bay_name": null, "x_m": 0, "y_m": 55, "sort_order": 12 }
+  ],
+  "edges": [
+    { "id": "e-exit-s-eh", "floor_id": "f-2f", "from_node_id": "n-exit-s", "to_node_id": "n-eh", "length_m": 6, "bearing_deg": 0, "bays_crossed": 0 },
+    { "id": "e-eh-b01", "floor_id": "f-2f", "from_node_id": "n-eh", "to_node_id": "n-b01", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b01-b02", "floor_id": "f-2f", "from_node_id": "n-b01", "to_node_id": "n-b02", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b02-b03", "floor_id": "f-2f", "from_node_id": "n-b02", "to_node_id": "n-b03", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b03-b04", "floor_id": "f-2f", "from_node_id": "n-b03", "to_node_id": "n-b04", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b04-b05", "floor_id": "f-2f", "from_node_id": "n-b04", "to_node_id": "n-b05", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b05-b06", "floor_id": "f-2f", "from_node_id": "n-b05", "to_node_id": "n-b06", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b06-b07", "floor_id": "f-2f", "from_node_id": "n-b06", "to_node_id": "n-b07", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b07-b08", "floor_id": "f-2f", "from_node_id": "n-b07", "to_node_id": "n-b08", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b08-b09", "floor_id": "f-2f", "from_node_id": "n-b08", "to_node_id": "n-b09", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b09-b10", "floor_id": "f-2f", "from_node_id": "n-b09", "to_node_id": "n-b10", "length_m": 5, "bearing_deg": 0, "bays_crossed": 1 },
+    { "id": "e-b10-exit-n", "floor_id": "f-2f", "from_node_id": "n-b10", "to_node_id": "n-exit-n", "length_m": 5, "bearing_deg": 0, "bays_crossed": 0 }
+  ],
+  "rooms": [
+    { "id": "r-201", "node_id": "n-b01", "room_number": "201", "side": "left", "sort_order": 1 },
+    { "id": "r-202", "node_id": "n-b01", "room_number": "202", "side": "right", "sort_order": 2 },
+    { "id": "r-203", "node_id": "n-b02", "room_number": "203", "side": "left", "sort_order": 3 },
+    { "id": "r-204", "node_id": "n-b02", "room_number": "204", "side": "right", "sort_order": 4 },
+    { "id": "r-205", "node_id": "n-b03", "room_number": "205", "side": "left", "sort_order": 5 },
+    { "id": "r-206", "node_id": "n-b03", "room_number": "206", "side": "right", "sort_order": 6 },
+    { "id": "r-207", "node_id": "n-b04", "room_number": "207", "side": "left", "sort_order": 7 },
+    { "id": "r-208", "node_id": "n-b04", "room_number": "208", "side": "right", "sort_order": 8 },
+    { "id": "r-209", "node_id": "n-b05", "room_number": "209", "side": "left", "sort_order": 9 },
+    { "id": "r-210", "node_id": "n-b05", "room_number": "210", "side": "right", "sort_order": 10 },
+    { "id": "r-211", "node_id": "n-b06", "room_number": "211", "side": "left", "sort_order": 11 },
+    { "id": "r-212", "node_id": "n-b06", "room_number": "212", "side": "right", "sort_order": 12 },
+    { "id": "r-213", "node_id": "n-b07", "room_number": "213", "side": "left", "sort_order": 13 },
+    { "id": "r-214", "node_id": "n-b07", "room_number": "214", "side": "right", "sort_order": 14 },
+    { "id": "r-215", "node_id": "n-b08", "room_number": "215", "side": "left", "sort_order": 15 },
+    { "id": "r-216", "node_id": "n-b08", "room_number": "216", "side": "right", "sort_order": 16 },
+    { "id": "r-217", "node_id": "n-b09", "room_number": "217", "side": "left", "sort_order": 17 },
+    { "id": "r-218", "node_id": "n-b09", "room_number": "218", "side": "right", "sort_order": 18 },
+    { "id": "r-219", "node_id": "n-b10", "room_number": "219", "side": "left", "sort_order": 19 },
+    { "id": "r-220", "node_id": "n-b10", "room_number": "220", "side": "right", "sort_order": 20 }
+  ],
+  "landmarks": [
+    { "id": "lm-flower-table", "node_id": "n-b08", "name": "Flower table" },
+    { "id": "lm-framed-painting", "node_id": "n-b10", "name": "Framed painting" }
+  ],
+  "exit_statuses": [
+    { "node_id": "n-exit-s", "available": 1, "changed_at": 0 },
+    { "node_id": "n-exit-n", "available": 1, "changed_at": 0 }
+  ]
+}
