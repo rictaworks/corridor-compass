@@ -56,6 +56,21 @@ describe("renderParts (5.1, 6.7 step 7)", () => {
   });
 });
 
+describe("renderParts wording (issue 20)", () => {
+  it("uses the singular for one bay and the plural otherwise", () => {
+    expect(renderParts([{ kind: "STRAIGHT", value: { bays: 1, meters: 5 } }], messages)).toEqual(["Pass 1 bay, about 5 m."]);
+    expect(renderParts([{ kind: "STRAIGHT", value: { bays: 3, meters: 15 } }], messages)).toEqual(["Pass 3 bays, about 15 m."]);
+  });
+
+  it("does not say 0 bays when the run passes none", () => {
+    expect(renderParts([{ kind: "STRAIGHT", value: { bays: 0, meters: 5 } }], messages)).toEqual(["Continue, about 5 m."]);
+  });
+
+  it("does not show 1970 when an exit has never been changed", () => {
+    expect(renderParts([{ kind: "LAST_CHANGED", value: 0 }], messages)).toEqual(["Availability has not been changed since the plan was made."]);
+  });
+});
+
 describe("escapeHtml (11.3 output escaping)", () => {
   it("escapes the five HTML-significant characters", () => {
     expect(escapeHtml(`<a href="x">'&'</a>`)).toBe("&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;");

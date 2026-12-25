@@ -79,7 +79,7 @@ function locationHtml(location: Location): string {
         .join("")}</ul>`
     : "";
   return `<h1>${escapeHtml(message(messages, "marker.title"))}</h1>
-<p class="location">${escapeHtml(message(messages, "marker.floor"))} ${escapeHtml(location.floorLabel)}, ${escapeHtml(message(messages, "marker.bay"))} ${escapeHtml(location.bayName ?? "")}</p>
+<p class="location">${escapeHtml(message(messages, "marker.floor"))} ${escapeHtml(location.floorLabel)}, ${escapeHtml(location.bayName ?? "")}</p>
 <dl class="rooms">
 <dt>${escapeHtml(message(messages, "marker.left"))}</dt><dd>${escapeHtml(rangeText(location.left))}</dd>
 <dt>${escapeHtml(message(messages, "marker.right"))}</dt><dd>${escapeHtml(rangeText(location.right))}</dd>

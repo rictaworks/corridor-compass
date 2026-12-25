@@ -34,7 +34,6 @@
   "error.PATH_REVERSAL": "The route could not be shown. Ask staff for help.",
   "error.FLOOR_UNAVAILABLE": "This floor's guidance is being prepared.",
   "part.FIRST_STEP": "Stand facing the sign, then go {direction}.",
-  "part.STRAIGHT": "Pass {bays} bays, about {meters} m.",
   "part.TURN": "Turn {direction}.",
   "part.LANDMARK": "Pass: {name}",
   "part.ROOM": "The room is on the {side} side, {bayName}.",
@@ -127,5 +126,9 @@
   "about.notReplacement": "This software does not replace legally required emergency lighting or evacuation route maps. Follow the emergency lighting and staff instructions.",
   "about.fictional": "The sample corridor, its room numbers, and its names are fictional.",
   "about.reset": "All data is removed every day at 03:00 JST, including open demo sessions.",
-  "about.back": "Back to the demo"
+  "about.back": "Back to the demo",
+  "part.STRAIGHT.one": "Pass 1 bay, about {meters} m.",
+  "part.STRAIGHT.many": "Pass {bays} bays, about {meters} m.",
+  "part.STRAIGHT.none": "Continue, about {meters} m.",
+  "part.LAST_CHANGED.never": "Availability has not been changed since the plan was made."
 }
