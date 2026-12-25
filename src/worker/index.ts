@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { runDailyReset } from "./cron";
 import { clearSessionCookie, guardWrites, sessionMiddleware, type AppEnv, type Env } from "./middleware";
 import { registerGuestRoutes } from "./routes/guest";
+import { registerHomeRoutes } from "./routes/home";
 import { registerStaffRoutes } from "./routes/staff";
 import { endSession } from "./session";
 
@@ -10,11 +11,11 @@ export const app = new Hono<AppEnv>();
 
 app.use("*", sessionMiddleware);
 
-app.get("/", (c) => c.text("ok"));
 
 // The CSRF token for the current session. Read-only; the token is needed by state-changing calls.
 app.get("/api/session/csrf", (c) => c.json({ csrfToken: c.get("session").csrfToken }));
 
+registerHomeRoutes(app);
 registerGuestRoutes(app);
 registerStaffRoutes(app);
 
