@@ -13,7 +13,7 @@ export interface MarkerView {
   readonly landmarks: readonly string[];
   readonly exit:
     | { readonly ok: true; readonly lines: readonly string[]; readonly meters: number; readonly changedAt: number }
-    | { readonly ok: false; readonly text: string };
+    | { readonly ok: false; readonly text: string; readonly title?: string };
 }
 
 export function markerScreen(view: MarkerView, dict: Messages): string {
@@ -31,6 +31,7 @@ export function markerScreen(view: MarkerView, dict: Messages): string {
 </section>`
     : `<section class="cc-exit" aria-label="${t("marker.exit.title")}">
   <div class="cc-exit-title">${t("marker.exit.title")}</div>
+  ${view.exit.title ? `<h2 class="cc-state-title">${escapeHtml(view.exit.title)}</h2>` : ""}
   <p>${escapeHtml(view.exit.text)}</p>
   <p class="cc-safety">${t("safety.notice")}</p>
 </section>`;
@@ -84,7 +85,7 @@ export function routeScreen(view: RouteView, dict: Messages): string {
   <div class="cc-exit-head"><span class="cc-exit-title">${t("marker.exit.title")}</span><span class="cc-meters">${t("marker.exit.about", { meters: String(view.exit.meters) })}</span></div>
   <p class="cc-safety">${t("safety.notice")}</p>
 </section>`
-    : `<section class="cc-exit cc-exit-small" aria-label="${t("marker.exit.title")}"><p>${escapeHtml(view.exit.text)}</p><p class="cc-safety">${t("safety.notice")}</p></section>`;
+    : `<section class="cc-exit cc-exit-small" aria-label="${t("marker.exit.title")}">${view.exit.title ? `<h2 class="cc-state-title">${escapeHtml(view.exit.title)}</h2>` : ""}<p>${escapeHtml(view.exit.text)}</p><p class="cc-safety">${t("safety.notice")}</p></section>`;
   return `<div class="cc-shell">
 <header class="cc-header">
   <a class="cc-back" href="/m/${escapeHtml(view.markerId)}">${t("route.back")}</a>
