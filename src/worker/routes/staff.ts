@@ -8,11 +8,12 @@ import { markerQrSvg } from "../qr";
 import { newSecret } from "../session";
 import { saveFloor } from "../staffFloor";
 import { guardWrites, type AppEnv } from "../middleware";
-import { loadFloorPlan } from "../planRepo";
+import { loadFloorPlan, markerByNode } from "../planRepo";
+import { planTable } from "../render/homeScreens";
 import { message, messages } from "../i18n";
 import { renderError } from "../render/text";
 import { escapeHtml, page } from "../render/html";
-import { bayOptions, csrfFields, defectLines, exitCard, floorSummary, markerRow, nav, printedAt, summaryTable } from "../render/staff";
+import { bayOptions, csrfFields, defectLines, exitCard, floorStatus, floorSummary, markerRow, nav, printedAt, summaryTable } from "../render/staff";
 
 // Staff screens and APIs (instructions.md 5.2, 10.1, 10.2). The demo does not authenticate staff
 // (instructions.md 11.2): every change is limited to the caller's own session rows.
@@ -183,6 +184,8 @@ export function registerStaffRoutes(app: Hono<AppEnv>): void {
       c,
       message(messages, "staff.floor.title"),
       `<h1>${escapeHtml(message(messages, "staff.floor.title"))}</h1>
+${floorStatus(defects, messages)}
+${planTable({ plan, markerByNode: markerByNode(plan) }, messages)}
 ${floorSummary(plan, messages)}
 <h2>${escapeHtml(message(messages, "staff.floor.defectsTitle"))}</h2>
 ${defectLines(defects, messages)}

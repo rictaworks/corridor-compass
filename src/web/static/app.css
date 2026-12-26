@@ -758,3 +758,8 @@ html[data-theme="dark"] body {
 .cc-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
 .cc-status--ok { background: rgba(15, 110, 78, .10); color: var(--cc-ok-l); }
 .cc-status--danger { background: rgba(180, 35, 35, .10); color: var(--cc-danger-l); }
+
+/* Floor status (app-ui/staff-floor.html). */
+.cc-floor-status { border-radius: 16px; padding: 16px 20px; border: 2px solid rgba(14, 74, 107, .18); background: var(--cc-surface); margin-bottom: 20px; }
+.cc-floor-status--attention { border-color: var(--cc-danger-l); }
+.cc-floor-status p { margin: 0 0 8px; }

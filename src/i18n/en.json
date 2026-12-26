@@ -54,6 +54,7 @@
   "staff.floor.title": "Floor plan",
   "staff.floor.noDefects": "No defects found.",
   "staff.floor.defectsTitle": "Defects",
+  "staff.floor.actionNeeded": "Action needed",
   "staff.floor.nodes": "Nodes",
   "staff.floor.edges": "Edges",
   "staff.floor.rooms": "Rooms",
