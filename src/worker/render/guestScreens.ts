@@ -114,15 +114,17 @@ ${exit}
 }
 
 // Error and state screen (ported from app-ui/states.html). Shows one message and a way back.
-export function stateScreen(markerId: string, text: string, dict: Messages, safety = true): string {
+export function stateScreen(markerId: string, text: string, dict: Messages, safety = true, retryHref?: string, titleKey?: string): string {
   const t = (key: string) => escapeHtml(message(dict, key));
+  const retry = retryHref ? `\n  <a class="cc-action" href="${escapeHtml(retryHref)}">${t("route.anotherRoom")}</a>` : "";
   return `<div class="cc-shell">
 <header class="cc-header">
   <a class="cc-back" href="/m/${escapeHtml(markerId)}">${t("route.back")}</a>
   <a href="/about">${t("home.about")}</a>
 </header>
 <section class="cc-state" aria-live="polite">
-  <p class="cc-state-text">${escapeHtml(text)}</p>
+  ${titleKey ? `<h2 class="cc-state-title">${t(titleKey)}</h2>` : ""}
+  <p class="cc-state-text">${escapeHtml(text)}</p>${retry}
   ${safety ? `<p class="cc-safety">${t("safety.notice")}</p>` : ""}
 </section>
 </div>`;

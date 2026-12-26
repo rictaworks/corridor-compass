@@ -55,6 +55,8 @@
   "staff.floor.noDefects": "No defects found.",
   "staff.floor.defectsTitle": "Defects",
   "staff.floor.actionNeeded": "Action needed",
+  "state.floorTitle": "Directions coming soon",
+  "state.noExitTitle": "No exit route shown",
   "staff.tokens.title": "Design Token Reference",
   "staff.tokens.intro": "Status colors must always be paired with text and never used alone.",
   "staff.tokens.colToken": "Token",

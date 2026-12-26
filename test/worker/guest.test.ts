@@ -161,6 +161,24 @@ describe("room route API (G-02, G-07, 10.2)", () => {
     expect(snapshot()).toBe(before);
   });
 
+  it("shows the state screen for a missing room, with a way to try another room (issue #51)", async () => {
+    const { cookie, sessionId } = await startSession();
+    const id = markerFor(sessionId, "Bay 01");
+    const response = await app.request(
+      `/m/${id}/route`,
+      {
+        method: "POST",
+        headers: { cookie, "content-type": "application/x-www-form-urlencoded" },
+        body: "roomNumber=20",
+      },
+      env,
+    );
+    expect(response.status).toBe(422);
+    const html = await response.text();
+    expect(html).toContain('class="cc-state"');
+    expect(html).toContain(`<a class="cc-action" href="/m/${id}/route">Another room</a>`);
+  });
+
   it("accepts a form post for the route page and renders the result", async () => {
     const { cookie, sessionId } = await startSession();
     const id = markerFor(sessionId, "Bay 01");
@@ -209,5 +227,21 @@ describe("other guest routes (G-04, G-05, 10.2)", () => {
     expect(html).toContain('name="roomNumber"');
     expect(html).toContain('inputmode="numeric"');
     expect(html).toContain("Elevator hall.");
+  });
+});
+
+describe("guest state headings (issue #51)", () => {
+  it("shows the Directions coming soon heading for a floor that is not ready", async () => {
+    const { stateScreen } = await import("../../src/worker/render/guestScreens");
+    const { messages } = await import("../../src/worker/i18n");
+    const html = stateScreen("abc", "This floor's guidance is being prepared.", messages, true, undefined, "state.floorTitle");
+    expect(html).toContain('<h2 class="cc-state-title">Directions coming soon</h2>');
+  });
+
+  it("shows the No exit route shown heading when no exit is open", async () => {
+    const { stateScreen } = await import("../../src/worker/render/guestScreens");
+    const { messages } = await import("../../src/worker/i18n");
+    const html = stateScreen("abc", "No exit is available from here.", messages, true, undefined, "state.noExitTitle");
+    expect(html).toContain('<h2 class="cc-state-title">No exit route shown</h2>');
   });
 });

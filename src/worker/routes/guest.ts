@@ -30,6 +30,13 @@ const traceSink: TraceSink = (event) => {
 
 const NOT_FOUND_CODES = new Set<ErrorCode>(["MARKER_NOT_FOUND", "MARKER_RETIRED", "MARKER_ORPHANED"]);
 
+// Heading for the states in app-ui/states.html that have one. Other errors show only their message.
+function stateTitleKey(code: string): string | undefined {
+  if (code === "FLOOR_UNAVAILABLE") return "state.floorTitle";
+  if (code === "EXIT_UNAVAILABLE") return "state.noExitTitle";
+  return undefined;
+}
+
 function statusFor(code: ErrorCode | "FLOOR_UNAVAILABLE"): ErrorStatus {
   if (code === "FLOOR_UNAVAILABLE") return 409;
   if (NOT_FOUND_CODES.has(code as ErrorCode)) return 404;
@@ -135,7 +142,9 @@ export function registerGuestRoutes(app: Hono<AppEnv>): void {
     const input = typeof form.roomNumber === "string" ? form.roomNumber : "";
     const result = traced("guideToRoom", () => guideToRoom(markerId, input, ready.plan));
     if (!result.ok) {
-      return html(c, statusFor(result.error), messages["app.name"] ?? "", stateScreen(markerId, renderError(result.error, messages), messages));
+      const retryHref = result.error === "ROOM_NOT_FOUND" ? `/m/${markerId}/route` : undefined;
+      const titleKey = stateTitleKey(result.error);
+      return html(c, statusFor(result.error), messages["app.name"] ?? "", stateScreen(markerId, renderError(result.error, messages), messages, true, retryHref, titleKey));
     }
     const parts = result.value.parts;
     const first = parts[0];
