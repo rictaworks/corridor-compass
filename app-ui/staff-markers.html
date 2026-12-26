@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff: Signs | Corridor Compass mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{margin:0}
+a{color:#0e4a6b}a:hover{color:#061c30}
+</style>
+</head>
+<body>
+<div style="min-height: 1000px; background: var(--glacier-white); color: var(--glacier-night); font-family: 'Noto Sans JP', sans-serif">
+  <header style="background: var(--glacier-night); color: var(--glacier-white); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 32px">
+    <div style="font-family: Barlow, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .12em">CORRIDOR <span style="color: var(--glacier-ice2)">COMPASS</span> <span style="margin-left: 6px; font-size: 12px; color: var(--glacier-night); background: var(--glacier-ice2); border-radius: 999px; padding: 2px 8px">STAFF</span></div>
+    <nav aria-label="Staff pages" style="display: flex; flex-wrap: wrap; gap: 4px">
+      <a href="staff-floor.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Floor</a>
+      <a href="staff-markers.html" aria-current="page" style="padding: 10px 14px; border-radius: 10px; background: var(--cc-navy-2); color: var(--glacier-white); text-decoration: none; font-size: 14px; font-weight: 700">Markers</a>
+      <a href="staff-exits.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Exits</a>
+      <a href="staff-inspection.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Inspection</a>
+    </nav>
+    <span style="margin-left: auto; font-size: 12px; color: var(--glacier-ice2)">Demo: staff pages are open to everyone</span>
+  </header>
+  <main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 700">Signs</h1>
+      <p style="margin: 4px 0 0; font-size: 14px; color: var(--glacier-blue)">One small sign per bay. Its QR code holds only the link to that sign's page.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <form aria-label="Add a sign" style="background: var(--cc-surface); border: 1px solid rgba(14,74,107,.18); border-radius: 16px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: end; gap: 14px">
+          <h2 style="flex: 1 1 100%; margin: 0; font-size: 17px; font-weight: 700">Add a sign</h2>
+          <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 160px">
+            <label for="bay" style="font-size: 13px; font-weight: 500">Bay</label>
+            <select id="bay" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(14,74,107,.4); background: var(--cc-surface); font: 600 15px Barlow, sans-serif; color: var(--glacier-night)"><option>Bay 05</option></select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; flex: 2 1 240px">
+            <label for="wall" style="font-size: 13px; font-weight: 500">Wall the sign is on</label>
+            <select id="wall" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(14,74,107,.4); background: var(--cc-surface); font: 500 14px 'Noto Sans JP', sans-serif; color: var(--glacier-night)"><option>Left wall, walking from the elevator hall</option></select>
+          </div>
+          <button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--glacier-orange); color: var(--glacier-night); font: 700 15px 'Noto Sans JP', sans-serif">Create sign</button>
+        </form>
+        <section aria-label="Signs on 2F" style="background: var(--cc-surface); border: 1px solid rgba(14,74,107,.18); border-radius: 16px; padding: 18px 20px">
+          <h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 700">Signs on 2F</h2>
+          <div style="overflow-x: auto">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+              <thead><tr style="text-align: left; color: var(--glacier-blue); font-size: 12px"><th style="padding: 8px 10px; font-weight: 500">Bay</th><th style="padding: 8px 10px; font-weight: 500">Rooms</th><th style="padding: 8px 10px; font-weight: 500">Wall</th><th style="padding: 8px 10px; font-weight: 500">Status</th><th style="padding: 8px 10px; font-weight: 500"><span style="position: absolute; left: -9999px">Actions</span></th></tr></thead>
+              <tbody>
+                
+                  <tr style="border-top: 1px solid rgba(14,74,107,.14)">
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 01</td>
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-size: 15px">201 · 202</td>
+                    <td style="padding: 8px 10px; color: var(--glacier-blue)">Left wall</td>
+                    <td style="padding: 8px 10px"><span style="display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(15,110,78,.10); color: var(--cc-ok-l)">Active</span></td>
+                    <td style="padding: 8px 10px; text-align: right; white-space: nowrap"><button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid rgba(14,74,107,.4); border-radius: 8px; background: var(--cc-surface); color: var(--glacier-night); font: 500 13px 'Noto Sans JP', sans-serif">Print</button> <button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--cc-danger-l); font: 500 13px 'Noto Sans JP', sans-serif">Retire</button></td>
+                  </tr>
+                
+                  <tr style="border-top: 1px solid rgba(14,74,107,.14)">
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 02</td>
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-size: 15px">203 · 204</td>
+                    <td style="padding: 8px 10px; color: var(--glacier-blue)">Left wall</td>
+                    <td style="padding: 8px 10px"><span style="display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(15,110,78,.10); color: var(--cc-ok-l)">Active</span></td>
+                    <td style="padding: 8px 10px; text-align: right; white-space: nowrap"><button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid rgba(14,74,107,.4); border-radius: 8px; background: var(--cc-surface); color: var(--glacier-night); font: 500 13px 'Noto Sans JP', sans-serif">Print</button> <button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--cc-danger-l); font: 500 13px 'Noto Sans JP', sans-serif">Retire</button></td>
+                  </tr>
+                
+                  <tr style="border-top: 1px solid rgba(14,74,107,.14)">
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 03</td>
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-size: 15px">205 · 206</td>
+                    <td style="padding: 8px 10px; color: var(--glacier-blue)">Left wall</td>
+                    <td style="padding: 8px 10px"><span style="display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(85,104,122,.10); color: var(--cc-none-l)">Retired</span></td>
+                    <td style="padding: 8px 10px; text-align: right; white-space: nowrap"><button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid rgba(14,74,107,.4); border-radius: 8px; background: var(--cc-surface); color: var(--glacier-night); font: 500 13px 'Noto Sans JP', sans-serif">Print</button> <button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--cc-danger-l); font: 500 13px 'Noto Sans JP', sans-serif">Retire</button></td>
+                  </tr>
+                
+                  <tr style="border-top: 1px solid rgba(14,74,107,.14)">
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 04</td>
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-size: 15px">207 · 208</td>
+                    <td style="padding: 8px 10px; color: var(--glacier-blue)">Left wall</td>
+                    <td style="padding: 8px 10px"><span style="display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(15,110,78,.10); color: var(--cc-ok-l)">Active</span></td>
+                    <td style="padding: 8px 10px; text-align: right; white-space: nowrap"><button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid rgba(14,74,107,.4); border-radius: 8px; background: var(--cc-surface); color: var(--glacier-night); font: 500 13px 'Noto Sans JP', sans-serif">Print</button> <button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--cc-danger-l); font: 500 13px 'Noto Sans JP', sans-serif">Retire</button></td>
+                  </tr>
+                
+                  <tr style="border-top: 1px solid rgba(14,74,107,.14)">
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 08</td>
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-size: 15px">215 · 216</td>
+                    <td style="padding: 8px 10px; color: var(--glacier-blue)">Right wall</td>
+                    <td style="padding: 8px 10px"><span style="display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(15,110,78,.10); color: var(--cc-ok-l)">Active</span></td>
+                    <td style="padding: 8px 10px; text-align: right; white-space: nowrap"><button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid rgba(14,74,107,.4); border-radius: 8px; background: var(--cc-surface); color: var(--glacier-night); font: 500 13px 'Noto Sans JP', sans-serif">Print</button> <button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--cc-danger-l); font: 500 13px 'Noto Sans JP', sans-serif">Retire</button></td>
+                  </tr>
+                
+                  <tr style="border-top: 1px solid rgba(14,74,107,.14)">
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 10</td>
+                    <td style="padding: 8px 10px; font-family: Barlow, sans-serif; font-size: 15px">219 · 220</td>
+                    <td style="padding: 8px 10px; color: var(--glacier-blue)">Along corridor</td>
+                    <td style="padding: 8px 10px"><span style="display: inline-flex; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(180,35,35,.10); color: var(--cc-danger-l)">Faces wrong way</span></td>
+                    <td style="padding: 8px 10px; text-align: right; white-space: nowrap"><button type="button" style="min-height: 36px; padding: 0 12px; border: 1px solid rgba(14,74,107,.4); border-radius: 8px; background: var(--cc-surface); color: var(--glacier-night); font: 500 13px 'Noto Sans JP', sans-serif">Print</button> <button type="button" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--cc-danger-l); font: 500 13px 'Noto Sans JP', sans-serif">Retire</button></td>
+                  </tr>
+                
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <section aria-label="Print preview" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">Print preview</h2>
+        <div style="background: var(--cc-surface); border: 1px solid rgba(14,74,107,.18); border-radius: 16px; padding: 24px; display: flex; justify-content: center">
+          <div style="width: 220px; border: 2px solid var(--glacier-night); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--cc-surface)">
+            <div style="font-family: Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--glacier-blue)">FLOOR 2F</div>
+            <div style="font-family: Barlow, sans-serif; font-size: 44px; font-weight: 700; line-height: 1">Bay 04</div>
+            <div style="font-family: Barlow, sans-serif; font-size: 20px; font-weight: 600">207 · 208</div>
+            <svg role="img" aria-label="QR code linking to this sign's page" width="120" height="120" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="var(--cc-surface)"></rect><path fill="var(--glacier-night)" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"></path><path fill="var(--cc-surface)" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"></path><path fill="var(--glacier-night)" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h1v2H8zM10 0h2v1h-2zM9 4h2v2H9zM12 3h1v3h-1zM8 8h3v1H8zM13 8h2v2h-2zM16 9h3v1h-3zM8 10h1v3H8zM10 11h2v2h-2zM14 12h3v1h-3zM18 11h3v2h-3zM0 9h2v2H0zM3 8h2v1H3zM4 10h3v1H4zM9 14h2v1H9zM12 15h2v2h-2zM8 16h3v1H8zM15 15h1v3h-1zM17 14h2v2h-2zM19 17h2v1h-2zM10 18h2v3h-2zM13 19h4v1h-4zM17 19h1v2h-1z"></path></svg>
+            <div style="font-size: 11px; color: var(--glacier-blue); text-align: center">Scan with your phone camera</div>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 12px; line-height: 1.6; color: var(--glacier-blue)">The QR code contains only this sign's page link. No floor or room numbers are in the link.</p>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

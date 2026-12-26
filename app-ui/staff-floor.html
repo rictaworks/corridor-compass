@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff: Floor data | Corridor Compass mock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{margin:0}
+a{color:#0e4a6b}a:hover{color:#061c30}
+</style>
+</head>
+<body>
+<div style="min-height: 1000px; background: var(--glacier-white); color: var(--glacier-night); font-family: 'Noto Sans JP', sans-serif">
+  <header style="background: var(--glacier-night); color: var(--glacier-white); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 32px">
+    <div style="font-family: Barlow, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .12em">CORRIDOR <span style="color: var(--glacier-ice2)">COMPASS</span> <span style="margin-left: 6px; font-size: 12px; color: var(--glacier-night); background: var(--glacier-ice2); border-radius: 999px; padding: 2px 8px">STAFF</span></div>
+    <nav aria-label="Staff pages" style="display: flex; flex-wrap: wrap; gap: 4px">
+      <a href="staff-floor.html" aria-current="page" style="padding: 10px 14px; border-radius: 10px; background: var(--cc-navy-2); color: var(--glacier-white); text-decoration: none; font-size: 14px; font-weight: 700">Floor</a>
+      <a href="staff-markers.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Markers</a>
+      <a href="staff-exits.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Exits</a>
+      <a href="staff-inspection.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Inspection</a>
+    </nav>
+    <span style="margin-left: auto; font-size: 12px; color: var(--glacier-ice2)">Demo: staff pages are open to everyone</span>
+  </header>
+  <main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px">
+      <div>
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700">Floor data</h1>
+        <p style="margin: 4px 0 0; font-size: 14px; color: var(--glacier-blue)">Bays, rooms, exits and landmarks that guest directions are built from.</p>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center">
+        <label for="floor" style="font-size: 14px; font-weight: 500">Floor</label>
+        <select id="floor" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(14,74,107,.4); background: var(--cc-surface); font: 600 15px Barlow, sans-serif; color: var(--glacier-night)"><option>2F</option></select>
+        <button type="button" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--glacier-orange); color: var(--glacier-night); font: 700 15px 'Noto Sans JP', sans-serif">Save and check</button>
+      </div>
+    </div>
+    <section aria-label="Check results" style="background: var(--cc-surface); border: 2px solid var(--cc-danger-l); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(180,35,35,.10); color: var(--cc-danger-l); font-size: 13px; font-weight: 700"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"></path><path d="M12 10v5"></path></svg>Action needed</span>
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700">2 problems found. Guest directions for 2F are paused.</h2>
+      </div>
+      <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.9">
+        <li>Room 219 is not attached to any bay.</li>
+        <li>The Bay 10 sign faces along the corridor, so left and right cannot be worked out.</li>
+      </ul>
+    </section>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <section aria-label="Bays" style="flex: 999 1 560px; min-width: 0; background: var(--cc-surface); border: 1px solid rgba(14,74,107,.18); border-radius: 16px; padding: 18px 20px">
+        <div style="display: flex; gap: 4px; margin-bottom: 12px" role="tablist" aria-label="Data type">
+          <button type="button" role="tab" aria-selected="true" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--glacier-ice); color: var(--glacier-night); font: 700 14px 'Noto Sans JP', sans-serif">Bays and rooms</button>
+          <button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--glacier-blue); font: 500 14px 'Noto Sans JP', sans-serif">Corridor links</button>
+          <button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--glacier-blue); font: 500 14px 'Noto Sans JP', sans-serif">Landmarks</button>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+            <thead><tr style="text-align: left; color: var(--glacier-blue); font-size: 12px"><th style="padding: 8px 10px; font-weight: 500">Bay</th><th style="padding: 8px 10px; font-weight: 500">Left rooms</th><th style="padding: 8px 10px; font-weight: 500">Right rooms</th><th style="padding: 8px 10px; font-weight: 500">Length</th><th style="padding: 8px 10px; font-weight: 500">Landmark</th></tr></thead>
+            <tbody>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 01</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">201</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">202</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)"></td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 02</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">203</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">204</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)"></td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 03</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">205</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">206</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)"></td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 04</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">207</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">208</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)"></td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 05</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">209</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">210</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)"></td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 06</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">211</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">212</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)"></td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 07</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">213</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">214</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)"></td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 08</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">215</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">216</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)">Flower table (right)</td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 09</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">217</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">218</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)"></td></tr>
+              
+                <tr style="border-top: 1px solid rgba(14,74,107,.14)"><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-weight: 600; font-size: 15px">Bay 10</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">219</td><td style="padding: 9px 10px; font-family: Barlow, sans-serif; font-size: 15px">220</td><td style="padding: 9px 10px">5 m</td><td style="padding: 9px 10px; color: var(--glacier-blue)">Framed painting (end wall)</td></tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-label="Floor plan" style="flex: 1 1 300px; min-width: 0; background: var(--glacier-night); color: var(--glacier-white); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0 0 6px; font-family: Barlow, sans-serif; font-size: 15px; letter-spacing: .12em; color: var(--glacier-ice2)">2F PLAN</h2>
+        <div style="padding: 8px 10px; border-radius: 8px; background: rgba(255,122,69,.14); color: var(--glacier-orange); font-size: 13px; font-weight: 700">Stair West · Exit</div>
+        <div style="padding: 8px 10px; border-radius: 8px; background: var(--cc-navy-2); font-size: 13px">Elevator hall</div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">01</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">02</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">03</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">04</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">05</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">06</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">07</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">08</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid transparent">09</div>
+          
+            <div style="padding: 10px 0; border-radius: 8px; background: var(--glacier-navy); text-align: center; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; border: 2px solid var(--cc-danger-d)">10</div>
+          
+        </div>
+        <div style="padding: 8px 10px; border-radius: 8px; background: rgba(255,122,69,.14); color: var(--glacier-orange); font-size: 13px; font-weight: 700">Stair East · Exit</div>
+        <p style="margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--glacier-ice2)">Outlined in red: a bay with a problem.</p>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
