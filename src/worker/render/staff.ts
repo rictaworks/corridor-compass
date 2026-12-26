@@ -11,14 +11,31 @@ export function csrfFields(csrfToken: string, dict: Messages): string {
 <p class="hp" aria-hidden="true"><label>${escapeHtml(message(dict, "staff.honeypot.label"))} <input name="website" tabindex="-1" autocomplete="off"></label></p>`;
 }
 
-export function nav(dict: Messages): string {
+// Staff header: brand plus the four staff pages. The current page carries aria-current="page".
+export function nav(dict: Messages, currentPath: string): string {
   const links = [
     ["/staff/floor", "staff.nav.floor"],
     ["/staff/markers", "staff.nav.markers"],
     ["/staff/exits", "staff.nav.exits"],
     ["/staff/inspection", "staff.nav.inspection"],
   ] as const;
-  return `<nav class="staff-nav">${links.map(([href, key]) => `<a href="${href}">${escapeHtml(message(dict, key))}</a>`).join(" ")}</nav>`;
+  const items = links.map(([href, key]) => {
+    const current = href === currentPath ? ` aria-current="page"` : "";
+    return `<a href="${href}"${current}>${escapeHtml(message(dict, key))}</a>`;
+  });
+  return `<header class="cc-staff-header"><a class="cc-brand" href="/">${escapeHtml(message(dict, "app.name"))}</a><nav class="cc-staff-nav">${items.join("")}</nav></header>`;
+}
+
+// One exit card: name, a status word (never colour alone), the change time, and the toggle form.
+export function exitCard(
+  view: { id: string; name: string; available: boolean; changedAt: string | null; toggleTo: "0" | "1"; toggleText: string },
+  csrf: string,
+  dict: Messages,
+): string {
+  const tone = view.available ? "cc-status--ok" : "cc-status--danger";
+  const label = message(dict, view.available ? "staff.exits.available" : "staff.exits.unavailable");
+  const changed = view.changedAt ? `<p class="cc-exit-changed">${escapeHtml(view.changedAt)}</p>` : "";
+  return `<section class="cc-exit-card"><div class="cc-exit-head"><h2 class="cc-exit-name">${escapeHtml(view.name)}</h2><span class="cc-status ${tone}">${escapeHtml(label)}</span></div>${changed}<form method="post" action="/staff/exits/${escapeHtml(view.id)}" class="inline">${csrfFields(csrf, dict)}<input type="hidden" name="available" value="${view.toggleTo}"><button type="submit">${escapeHtml(view.toggleText)}</button></form></section>`;
 }
 
 export function defectLines(defects: readonly Defect[], dict: Messages): string {

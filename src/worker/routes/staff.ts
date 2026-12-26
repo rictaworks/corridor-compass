@@ -12,7 +12,7 @@ import { loadFloorPlan } from "../planRepo";
 import { message, messages } from "../i18n";
 import { renderError } from "../render/text";
 import { escapeHtml, page } from "../render/html";
-import { bayOptions, csrfFields, defectLines, floorSummary, markerRow, nav, printedAt, summaryTable } from "../render/staff";
+import { bayOptions, csrfFields, defectLines, exitCard, floorSummary, markerRow, nav, printedAt, summaryTable } from "../render/staff";
 
 // Staff screens and APIs (instructions.md 5.2, 10.1, 10.2). The demo does not authenticate staff
 // (instructions.md 11.2): every change is limited to the caller's own session rows.
@@ -28,7 +28,7 @@ function apiError(c: Context<AppEnv>, status: ApiStatus, error: string): Respons
 
 function staffPage(c: Context<AppEnv>, title: string, body: string): Response {
   c.header("Cache-Control", "no-store");
-  return c.html(page(title, `${nav(messages)}\n${body}`), 200);
+  return c.html(page(title, `${nav(messages, c.req.path)}\n${body}`), 200);
 }
 
 function bayList(plan: FloorPlan): Array<{ id: string; bayName: string }> {
@@ -259,23 +259,29 @@ ${markerQrSvg(`${origin}/m/${m.id}`)}
   app.get("/staff/exits", async (c) => {
     const plan = await loadFloorPlan(c.env.DB, c.get("session").id);
     const csrf = c.get("session").csrfToken;
-    const rows = exitList(plan)
+    const cards = exitList(plan)
       .map(({ id, number }) => {
         const status = plan.exitStatuses.find((s) => s.nodeId === id);
         const available = status?.available ?? false;
-        const changed = status ? ` · ${escapeHtml(message(messages, "staff.exits.changed", { time: printedAt(status.changedAt) }))}` : "";
-        const label = available ? message(messages, "staff.exits.available") : message(messages, "staff.exits.unavailable");
-        const toggleTo = available ? "0" : "1";
-        const toggleText = available ? message(messages, "staff.exits.setUnavailable") : message(messages, "staff.exits.setAvailable");
-        return `<tr><td>${escapeHtml(message(messages, "staff.exits.name", { number: String(number) }))}</td><td>${escapeHtml(label)}${changed}</td><td>
-<form method="post" action="/staff/exits/${escapeHtml(id)}" class="inline">${csrfFields(csrf, messages)}<input type="hidden" name="available" value="${toggleTo}"><button type="submit">${escapeHtml(toggleText)}</button></form>
-</td></tr>`;
+        const changedAt = status ? message(messages, "staff.exits.changed", { time: printedAt(status.changedAt) }) : null;
+        return exitCard(
+          {
+            id,
+            name: message(messages, "staff.exits.name", { number: String(number) }),
+            available,
+            changedAt,
+            toggleTo: available ? "0" : "1",
+            toggleText: message(messages, available ? "staff.exits.setUnavailable" : "staff.exits.setAvailable"),
+          },
+          csrf,
+          messages,
+        );
       })
       .join("");
     return staffPage(
       c,
       message(messages, "staff.exits.title"),
-      `<h1>${escapeHtml(message(messages, "staff.exits.title"))}</h1><table><tbody>${rows}</tbody></table>`,
+      `<h1>${escapeHtml(message(messages, "staff.exits.title"))}</h1><div class="cc-exit-grid">${cards}</div>`,
     );
   });
 
