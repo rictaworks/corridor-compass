@@ -1,0 +1,58 @@
+/* Corridor Compass design tokens.
+   Base: shared palette and type tokens.
+   Added for this app: light theme roles, status colours, surface-2.
+   Contrast ratios are against the theme background (WCAG 2.1). */
+:root {
+  /* Palette */
+  --palette-white: #f4fafd;
+  --palette-ice: #dceef6;
+  --palette-ice2: #a9d6e5;
+  --palette-blue: #0e4a6b;
+  --palette-navy: #082b45;
+  --palette-night: #061c30;
+  --palette-orange: #ff7a45;
+  --palette-orange-d: #e5622e;
+
+  /* Added for Corridor Compass */
+  --cc-navy-2: #0b3654;        /* dark surface 2 */
+  --cc-surface: #ffffff;       /* light surface */
+  --cc-orange-text: #b3471a;   /* accent as text on light, 5.2:1 */
+  --cc-placeholder-d: #8fb3c7; /* placeholder on dark, 7.8:1 */
+  --cc-ok-d: #5ad1a8;      --cc-ok-l: #0f6e4e;      /* open / OK */
+  --cc-caution-d: #f5c451; --cc-caution-l: #8a5a00; /* check needed */
+  --cc-danger-d: #ff8a8a;  --cc-danger-l: #b42323;  /* closed / action needed */
+  --cc-none-d: #9fb3c4;    --cc-none-l: #55687a;    /* not inspected */
+
+  /* Type */
+  --font-display: "Barlow", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", sans-serif;
+
+  /* Shape */
+  --radius-1: 12px;
+  --radius-2: 18px;
+  --radius-pill: 999px;
+  --touch-min: 44px;
+}
+
+/* Role tokens. Guest pages default to dark, staff pages to light. */
+[data-theme="dark"] {
+  --bg: var(--palette-night);       /* text on bg: 16.4:1 */
+  --surface: var(--palette-navy);
+  --surface-2: var(--cc-navy-2);
+  --text: var(--palette-white);
+  --text-muted: var(--palette-ice2); /* 11.1:1 */
+  --accent: var(--palette-orange);   /* 6.7:1, exit and primary action */
+  --on-accent: var(--palette-night); /* 6.7:1 */
+  --ok: var(--cc-ok-d); --caution: var(--cc-caution-d); --danger: var(--cc-danger-d); --none: var(--cc-none-d);
+}
+[data-theme="light"] {
+  --bg: var(--palette-white);
+  --surface: var(--cc-surface);
+  --surface-2: var(--palette-ice);
+  --text: var(--palette-night);      /* 16.4:1 */
+  --text-muted: var(--palette-blue); /* 9.0:1 */
+  --accent: var(--palette-orange);   /* fill only on light; text uses --accent-text */
+  --accent-text: var(--cc-orange-text);
+  --on-accent: var(--palette-night);
+  --ok: var(--cc-ok-l); --caution: var(--cc-caution-l); --danger: var(--cc-danger-l); --none: var(--cc-none-l);
+}
