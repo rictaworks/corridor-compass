@@ -8,11 +8,11 @@ import { resolveMarker } from "../../core/resolveMarker";
 import { traceCall, type TraceSink } from "../../core/trace";
 import type { ErrorCode } from "../../core/errors";
 import type { FloorPlan, Result } from "../../core/types";
-import type { Guidance } from "../../core/instructions";
 import type { AppEnv } from "../middleware";
 import { loadFloorPlan } from "../planRepo";
 import { message, messages } from "../i18n";
-import { markerScreen } from "../render/guestScreens";
+import { markerScreen, routeFormScreen, routeScreen, stateScreen, type MarkerView } from "../render/guestScreens";
+import { normalizeRoomNumber } from "../../core/normalizeRoomNumber";
 import { renderError, renderParts } from "../render/text";
 import { escapeHtml, page } from "../render/html";
 
@@ -60,22 +60,28 @@ function failureHtml(code: ErrorCode | "FLOOR_UNAVAILABLE"): string {
 <p class="safety">${escapeHtml(message(messages, "safety.notice"))}</p>`;
 }
 
-function guidanceLines(guidance: Guidance): string {
-  const items = renderParts(guidance.parts, messages).map((line) => `<li>${escapeHtml(line)}</li>`);
-  return `<ol class="steps">${items.join("")}</ol>`;
-}
-
-function roomForm(markerId: string): string {
-  return `<form method="post" action="/m/${escapeHtml(markerId)}/route" class="room-form">
-<label for="roomNumber">${escapeHtml(message(messages, "marker.roomForm.label"))}</label>
-<input id="roomNumber" name="roomNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="16" required>
-<button type="submit">${escapeHtml(message(messages, "marker.roomForm.submit"))}</button>
-</form>`;
-}
-
 function html(c: Context<AppEnv>, status: ErrorStatus | 200, title: string, body: string, theme: "dark" | "light" = "dark"): Response {
   c.header("Cache-Control", "no-store");
   return c.html(page(title, body, { theme }), status);
+}
+
+// Nearest usable exit for a sign, in the shape the screens use.
+function exitViewOf(markerId: string, plan: FloorPlan): MarkerView["exit"] {
+  const exit = traced("guideToExit", () => guideToExit(markerId, plan));
+  if (!exit.ok) return { ok: false, text: renderError(exit.error, messages) };
+  return {
+    ok: true,
+    lines: renderParts(exit.value.parts.filter((part) => part.kind !== "LAST_CHANGED"), messages),
+    meters: Math.round(exit.value.totalM),
+    changedAt: lastChanged(exit.value.parts),
+  };
+}
+
+// The floor label of the sign's floor.
+function resolvedFloor(markerId: string, plan: FloorPlan): string {
+  const resolved = resolveMarker(markerId, plan);
+  if (!resolved.ok) return "";
+  return plan.floors.find((f) => f.id === resolved.value.floorId)?.label ?? "";
 }
 
 // The time of the last availability change, from the LAST_CHANGED part (0 when never changed).
@@ -94,16 +100,7 @@ export function registerGuestRoutes(app: Hono<AppEnv>): void {
     const resolved = resolveMarker(markerId, ready.plan);
     if (!resolved.ok) return html(c, 404, messages["app.name"] ?? "", failureHtml(resolved.error), "dark");
     const location = describeLocation(resolved.value, ready.plan);
-    const exit = traced("guideToExit", () => guideToExit(markerId, ready.plan));
-    const exitView = exit.ok
-      ? {
-          ok: true as const,
-          // The last-change time is shown on its own line below the steps.
-          lines: renderParts(exit.value.parts.filter((part) => part.kind !== "LAST_CHANGED"), messages),
-          meters: Math.round(exit.value.totalM),
-          changedAt: lastChanged(exit.value.parts),
-        }
-      : { ok: false as const, text: renderError(exit.error, messages) };
+    const exitView = exitViewOf(markerId, ready.plan);
     const body = markerScreen(
       {
         markerId,
@@ -116,44 +113,55 @@ export function registerGuestRoutes(app: Hono<AppEnv>): void {
       },
       messages,
     );
-    return html(c, 200, messages["app.name"] ?? "", body, "dark");
+    // The light theme is the same page, selected with ?theme=light (app-ui/marker-light.html).
+    const theme = c.req.query("theme") === "light" ? "light" : "dark";
+    return html(c, 200, messages["app.name"] ?? "", body, theme);
   });
 
   app.get("/m/:markerId/route", async (c) => {
     const markerId = c.req.param("markerId");
     const ready = await readyMarker(c, markerId);
-    if (!ready.ok) return html(c, ready.status, messages["app.name"] ?? "", failureHtml(ready.code));
+    if (!ready.ok) return html(c, ready.status, messages["app.name"] ?? "", stateScreen(markerId, renderError(ready.code, messages), messages));
     const elevator = traced("guideToElevator", () => guideToElevator(markerId, ready.plan));
-    const elevatorBody = elevator.ok ? guidanceLines(elevator.value) : `<p>${escapeHtml(renderError(elevator.error, messages))}</p>`;
-    return html(
-      c,
-      200,
-      messages["app.name"] ?? "",
-      `<h1>${escapeHtml(message(messages, "route.room.title"))}</h1>
-${roomForm(markerId)}
-<h2>${escapeHtml(message(messages, "route.elevator.title"))}</h2>
-${elevatorBody}
-<p><a href="/m/${escapeHtml(markerId)}">${escapeHtml(message(messages, "route.back"))}</a></p>`,
-    );
+    const steps = elevator.ok ? renderParts(elevator.value.parts, messages) : [renderError(elevator.error, messages)];
+    return html(c, 200, messages["app.name"] ?? "", routeFormScreen(markerId, steps, messages), "dark");
   });
 
   app.post("/m/:markerId/route", async (c) => {
     const markerId = c.req.param("markerId");
     const ready = await readyMarker(c, markerId);
-    if (!ready.ok) return html(c, ready.status, messages["app.name"] ?? "", failureHtml(ready.code));
+    if (!ready.ok) return html(c, ready.status, messages["app.name"] ?? "", stateScreen(markerId, renderError(ready.code, messages), messages));
     const form = await c.req.parseBody();
     const input = typeof form.roomNumber === "string" ? form.roomNumber : "";
     const result = traced("guideToRoom", () => guideToRoom(markerId, input, ready.plan));
-    const resultBody = result.ok ? guidanceLines(result.value) : `<p class="error">${escapeHtml(renderError(result.error, messages))}</p>`;
-    return html(
-      c,
-      result.ok ? 200 : 422,
-      messages["app.name"] ?? "",
-      `<h1>${escapeHtml(message(messages, "route.room.title"))}</h1>
-${roomForm(markerId)}
-${resultBody}
-<p><a href="/m/${escapeHtml(markerId)}">${escapeHtml(message(messages, "route.back"))}</a></p>`,
+    if (!result.ok) {
+      return html(c, statusFor(result.error), messages["app.name"] ?? "", stateScreen(markerId, renderError(result.error, messages), messages));
+    }
+    const parts = result.value.parts;
+    const first = parts[0];
+    const hasFirst = first?.kind === "FIRST_STEP";
+    const firstStep =
+      first?.kind === "FIRST_STEP"
+        ? message(messages, "route.goDirection", { direction: message(messages, `direction.${first.value}`) })
+        : renderParts(parts, messages)[0] ?? "";
+    const lines = renderParts(hasFirst ? parts.slice(1) : parts, messages);
+    const bays = parts.reduce((sum, part) => (part.kind === "STRAIGHT" ? sum + part.value.bays : sum), 0);
+    const room = normalizeRoomNumber(input);
+    const exitView = exitViewOf(markerId, ready.plan);
+    const body = routeScreen(
+      {
+        markerId,
+        floorLabel: resolvedFloor(markerId, ready.plan),
+        room: room.ok ? room.value : input,
+        firstStep,
+        steps: lines,
+        meters: Math.round(result.value.totalM),
+        bays,
+        exit: exitView,
+      },
+      messages,
     );
+    return html(c, 200, messages["app.name"] ?? "", body, "dark");
   });
 
   // ---- JSON API (10.2) ----------------------------------------------------
