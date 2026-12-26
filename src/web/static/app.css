@@ -559,3 +559,186 @@ html[data-theme="dark"] body {
   margin: 20px 20px 0;
   font-size: 18px;
 }
+
+/* ---- Demo Home and About (ported from app-ui/index.html, about.html) ---- */
+.cc-tag {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.cc-intro {
+  padding: 20px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.cc-plan {
+  margin: 0 20px;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cc-plan-head {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.cc-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 90px;
+  gap: 6px;
+  align-items: center;
+}
+
+.cc-room {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 6px 0;
+  color: var(--text);
+}
+
+.cc-sign {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  border: 1px dashed var(--text-muted);
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cc-sign-off {
+  opacity: 0.6;
+}
+
+.cc-sign-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.cc-landmark {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.cc-row-end {
+  margin: 4px 0;
+}
+
+.cc-node {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.cc-node-exit {
+  color: var(--accent-text, var(--accent));
+}
+
+.cc-home-links {
+  margin: 20px 20px 0;
+  display: flex;
+  gap: 16px;
+}
+
+.cc-end {
+  margin: 20px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-end-help {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cc-end-button {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--text-muted);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cc-important {
+  margin: 0 20px;
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.cc-important h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.cc-important p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cc-info {
+  list-style: none;
+  margin: 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cc-info li {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cc-info-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cc-info-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.cc-intro .cc-page-title {
+  margin: 0;
+}
