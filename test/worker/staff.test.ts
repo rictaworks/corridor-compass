@@ -295,3 +295,15 @@ describe("staff inspection page (mock port)", () => {
     expect(html).toContain('<span class="cc-status cc-status--muted">Not inspected</span>');
   });
 });
+
+describe("staff tokens page (mock port)", () => {
+  it("lists each palette colour with its value, under the staff header", async () => {
+    const s = await startSession();
+    const response = await app.request("/staff/tokens", { headers: { cookie: s.cookie } }, env);
+    expect(response.status).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('class="cc-staff-header"');
+    expect(html).toContain('<table class="cc-tokens">');
+    expect(html).toContain('<span class="cc-swatch" style="--swatch:#061c30"></span>');
+  });
+});
