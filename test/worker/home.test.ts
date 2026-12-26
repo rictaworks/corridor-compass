@@ -38,9 +38,9 @@ describe("Demo Home (10.1)", () => {
     const html = await response.text();
     expect(html).toContain("<title>Corridor Compass</title>");
     expect(html.match(/href="\/m\/[A-Za-z0-9_-]+"/g)?.length).toBe(10);
-    expect(html).toContain("<svg");
+    expect(html).toContain('class="cc-plan"');
     expect(html).toContain("Bay 01");
-    expect(html).toContain("Demo only.");
+    expect(html).toContain("fictional");
   });
 
   it("links only to this session's markers", async () => {
