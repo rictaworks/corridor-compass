@@ -10,6 +10,7 @@ import { saveFloor } from "../staffFloor";
 import { guardWrites, type AppEnv } from "../middleware";
 import { loadFloorPlan, markerByNode } from "../planRepo";
 import { planTable } from "../render/homeScreens";
+import { tokensScreen } from "../render/tokens";
 import { message, messages } from "../i18n";
 import { renderError } from "../render/text";
 import { escapeHtml, page } from "../render/html";
@@ -191,6 +192,10 @@ ${floorSummary(plan, messages)}
 ${defectLines(defects, messages)}
 <p>${escapeHtml(message(messages, "staff.floor.apiNote"))}</p>`,
     );
+  });
+
+  app.get("/staff/tokens", async (c) => {
+    return staffPage(c, message(messages, "staff.tokens.title"), tokensScreen(messages));
   });
 
   app.get("/staff/markers", async (c) => {

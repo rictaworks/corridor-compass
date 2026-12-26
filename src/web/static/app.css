@@ -771,3 +771,7 @@ html[data-theme="dark"] body {
 /* Inspection summary (app-ui/staff-inspection.html). */
 .cc-status--warn { background: rgba(180, 95, 20, .12); color: var(--cc-orange-text); }
 .cc-inspection-summary td { vertical-align: middle; }
+
+/* Token reference (app-ui/tokens.html). */
+.cc-swatch { display: inline-block; width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(14, 74, 107, .25); background: var(--swatch); }
+.cc-tokens td { vertical-align: middle; }
