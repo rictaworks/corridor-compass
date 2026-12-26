@@ -2,7 +2,7 @@ import type { Context, Hono } from "hono";
 import { guideToElevator } from "../../core/guideToElevator";
 import { guideToExit } from "../../core/guideToExit";
 import { guideToRoom } from "../../core/guideToRoom";
-import { describeLocation, type Location, type RoomRange } from "../../core/describeLocation";
+import { describeLocation, type RoomRange } from "../../core/describeLocation";
 import { floorHasDefects } from "../../core/validateFloorPlan";
 import { resolveMarker } from "../../core/resolveMarker";
 import { traceCall, type TraceSink } from "../../core/trace";
@@ -12,6 +12,7 @@ import type { Guidance } from "../../core/instructions";
 import type { AppEnv } from "../middleware";
 import { loadFloorPlan } from "../planRepo";
 import { message, messages } from "../i18n";
+import { markerScreen } from "../render/guestScreens";
 import { renderError, renderParts } from "../render/text";
 import { escapeHtml, page } from "../render/html";
 
@@ -72,24 +73,15 @@ function roomForm(markerId: string): string {
 </form>`;
 }
 
-function locationHtml(location: Location): string {
-  const landmarks = location.landmarks.length
-    ? `<h2>${escapeHtml(message(messages, "marker.landmarks"))}</h2><ul>${location.landmarks
-        .map((name) => `<li>${escapeHtml(name)}</li>`)
-        .join("")}</ul>`
-    : "";
-  return `<h1>${escapeHtml(message(messages, "marker.title"))}</h1>
-<p class="location">${escapeHtml(message(messages, "marker.floor"))} ${escapeHtml(location.floorLabel)}, ${escapeHtml(location.bayName ?? "")}</p>
-<dl class="rooms">
-<dt>${escapeHtml(message(messages, "marker.left"))}</dt><dd>${escapeHtml(rangeText(location.left))}</dd>
-<dt>${escapeHtml(message(messages, "marker.right"))}</dt><dd>${escapeHtml(rangeText(location.right))}</dd>
-</dl>
-${landmarks}`;
+function html(c: Context<AppEnv>, status: ErrorStatus | 200, title: string, body: string, theme: "dark" | "light" = "dark"): Response {
+  c.header("Cache-Control", "no-store");
+  return c.html(page(title, body, { theme }), status);
 }
 
-function html(c: Context<AppEnv>, status: ErrorStatus | 200, title: string, body: string): Response {
-  c.header("Cache-Control", "no-store");
-  return c.html(page(title, body), status);
+// The time of the last availability change, from the LAST_CHANGED part (0 when never changed).
+function lastChanged(parts: readonly { kind: string; value?: unknown }[]): number {
+  const part = parts.find((p) => p.kind === "LAST_CHANGED");
+  return typeof part?.value === "number" ? part.value : 0;
 }
 
 export function registerGuestRoutes(app: Hono<AppEnv>): void {
@@ -98,30 +90,33 @@ export function registerGuestRoutes(app: Hono<AppEnv>): void {
   app.get("/m/:markerId", async (c) => {
     const markerId = c.req.param("markerId");
     const ready = await readyMarker(c, markerId);
-    if (!ready.ok) {
-      return html(
-        c,
-        ready.status,
-        messages["app.name"] ?? "",
-        `${failureHtml(ready.code)}`,
-      );
-    }
+    if (!ready.ok) return html(c, ready.status, messages["app.name"] ?? "", failureHtml(ready.code), "dark");
     const resolved = resolveMarker(markerId, ready.plan);
-    if (!resolved.ok) return html(c, 404, messages["app.name"] ?? "", failureHtml(resolved.error));
+    if (!resolved.ok) return html(c, 404, messages["app.name"] ?? "", failureHtml(resolved.error), "dark");
     const location = describeLocation(resolved.value, ready.plan);
     const exit = traced("guideToExit", () => guideToExit(markerId, ready.plan));
-    const exitBody = exit.ok
-      ? guidanceLines(exit.value)
-      : `<p>${escapeHtml(renderError(exit.error, messages))}</p>`;
-    const body = `${locationHtml(location)}
-<section>
-<h2>${escapeHtml(message(messages, "marker.exit.title"))}</h2>
-${exitBody}
-</section>
-<p class="safety">${escapeHtml(message(messages, "safety.notice"))}</p>
-${roomForm(markerId)}
-<p><a href="/m/${escapeHtml(markerId)}/route">${escapeHtml(message(messages, "marker.routeLink"))}</a></p>`;
-    return html(c, 200, messages["app.name"] ?? "", body);
+    const exitView = exit.ok
+      ? {
+          ok: true as const,
+          // The last-change time is shown on its own line below the steps.
+          lines: renderParts(exit.value.parts.filter((part) => part.kind !== "LAST_CHANGED"), messages),
+          meters: Math.round(exit.value.totalM),
+          changedAt: lastChanged(exit.value.parts),
+        }
+      : { ok: false as const, text: renderError(exit.error, messages) };
+    const body = markerScreen(
+      {
+        markerId,
+        floorLabel: location.floorLabel,
+        bayName: location.bayName ?? "",
+        leftText: rangeText(location.left),
+        rightText: rangeText(location.right),
+        landmarks: location.landmarks,
+        exit: exitView,
+      },
+      messages,
+    );
+    return html(c, 200, messages["app.name"] ?? "", body, "dark");
   });
 
   app.get("/m/:markerId/route", async (c) => {

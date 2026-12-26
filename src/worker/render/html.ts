@@ -18,13 +18,19 @@ export function formatJst(epochMs: number): string {
   return `${jst.slice(0, 10)} ${jst.slice(11, 16)} JST`;
 }
 
-export function page(title: string, body: string, lang = "en"): string {
+export type Theme = "dark" | "light";
+
+// Guest pages default to dark (dim corridors); staff pages default to light (instructions 7).
+export function page(title: string, body: string, options: { theme?: Theme; lang?: string } = {}): string {
+  const lang = options.lang ?? "en";
+  const theme = options.theme ?? "light";
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(lang)}">
+<html lang="${escapeHtml(lang)}" data-theme="${theme}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
+<link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>

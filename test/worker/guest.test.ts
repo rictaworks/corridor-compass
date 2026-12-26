@@ -36,6 +36,16 @@ function markerFor(sessionId: string, bayName: string): string {
 }
 
 describe("marker page (G-01, G-05, 10.1)", () => {
+  it("uses the ported marker layout on the dark theme", async () => {
+    const { cookie, sessionId } = await startSession();
+    const id = markerFor(sessionId, "Bay 01");
+    const html = await (await app.request(`/m/${id}`, { headers: { cookie } }, env)).text();
+    expect(html).toContain('data-theme="dark"');
+    expect(html).toContain('class="cc-bay"');
+    expect(html).toContain('class="cc-exit"');
+    expect(html).toContain("Left of this sign");
+  });
+
   it("shows the floor, bay, room ranges, and exit guidance with the safety notice", async () => {
     const { cookie, sessionId } = await startSession();
     const id = markerFor(sessionId, "Bay 01");
