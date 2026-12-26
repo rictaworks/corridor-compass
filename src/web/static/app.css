@@ -742,3 +742,19 @@ html[data-theme="dark"] body {
 .cc-intro .cc-page-title {
   margin: 0;
 }
+
+/* Staff chrome and exit cards (app-ui/staff-exits.html). */
+.cc-staff-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 32px; background: var(--palette-night); color: var(--palette-white); }
+.cc-staff-header a { color: var(--palette-ice2); text-decoration: none; }
+.cc-staff-header .cc-brand { color: var(--palette-white); font-family: var(--font-display); font-weight: 600; letter-spacing: .12em; }
+.cc-staff-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.cc-staff-nav a { padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+.cc-staff-nav a[aria-current="page"] { background: var(--cc-navy-2); color: var(--palette-white); font-weight: 700; }
+.cc-exit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.cc-exit-card { background: var(--cc-surface); border: 2px solid rgba(14, 74, 107, .18); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.cc-exit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cc-exit-name { margin: 0; font-size: 20px; font-weight: 700; }
+.cc-exit-changed { margin: 0; font-size: 13px; color: var(--palette-blue); }
+.cc-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.cc-status--ok { background: rgba(15, 110, 78, .10); color: var(--cc-ok-l); }
+.cc-status--danger { background: rgba(180, 35, 35, .10); color: var(--cc-danger-l); }

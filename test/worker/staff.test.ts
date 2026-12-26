@@ -215,3 +215,31 @@ describe("staff inspections (S-04, S-05)", () => {
     expect(response.status).toBe(422);
   });
 });
+
+describe("staff chrome and exit cards (mock port, issue #41)", () => {
+  it("shows the staff header and marks Exits as the current page", async () => {
+    const s = await startSession();
+    const response = await app.request("/staff/exits", { headers: { cookie: s.cookie } }, env);
+    const html = await response.text();
+    expect(html).toContain('class="cc-staff-header"');
+    expect(html).toContain('<a href="/staff/exits" aria-current="page">');
+    expect(html).not.toContain('<a href="/staff/floor" aria-current="page">');
+  });
+
+  it("renders one card per exit, each with a status word", async () => {
+    const s = await startSession();
+    const exits = db.prepare("SELECT COUNT(*) AS n FROM node WHERE owner_session_id = ? AND kind = 'exit'").get(s.sessionId);
+    const response = await app.request("/staff/exits", { headers: { cookie: s.cookie } }, env);
+    const html = await response.text();
+    expect(html.split('class="cc-exit-card"').length - 1).toBe(Number(exits?.n));
+    expect(html).toContain('<span class="cc-status cc-status--ok">Available</span>');
+  });
+
+  it("shows the Unavailable status word after an exit is closed", async () => {
+    const s = await startSession();
+    const exit = nodeId(s.sessionId, "kind = 'exit' AND y_m < 0");
+    await app.request(`/api/staff/exits/${exit}`, jsonRequest(s, "PUT", { available: false }), env);
+    const response = await app.request("/staff/exits", { headers: { cookie: s.cookie } }, env);
+    expect(await response.text()).toContain('<span class="cc-status cc-status--danger">Unavailable</span>');
+  });
+});
