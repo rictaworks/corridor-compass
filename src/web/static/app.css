@@ -775,3 +775,7 @@ html[data-theme="dark"] body {
 /* Token reference (app-ui/tokens.html). */
 .cc-swatch { display: inline-block; width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(14, 74, 107, .25); background: var(--swatch); }
 .cc-tokens td { vertical-align: middle; }
+
+/* Room-not-found state: a way to try another room (app-ui/states.html). */
+.cc-state .cc-action { margin-top: 12px; }
+.cc-state-title { margin: 0 0 8px; font-size: 22px; font-weight: 700; }
