@@ -4,6 +4,12 @@ compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+# Custom domain (issue #63). Deploying creates the DNS record and certificate in the rictaworks.jp zone.
+# The workers.dev URL stays available.
+[[routes]]
+pattern = "corridor-compass.rictaworks.jp"
+custom_domain = true
+
 # Static files (CSS, and later the bundled icon font). Served before the Worker runs.
 [assets]
 directory = "src/web/static"
