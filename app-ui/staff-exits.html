@@ -13,21 +13,21 @@ a{color:#0e4a6b}a:hover{color:#061c30}
 </style>
 </head>
 <body>
-<div style="min-height: 860px; background: var(--glacier-white); color: var(--glacier-night); font-family: 'Noto Sans JP', sans-serif">
-  <header style="background: var(--glacier-night); color: var(--glacier-white); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 32px">
-    <div style="font-family: Barlow, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .12em">CORRIDOR <span style="color: var(--glacier-ice2)">COMPASS</span> <span style="margin-left: 6px; font-size: 12px; color: var(--glacier-night); background: var(--glacier-ice2); border-radius: 999px; padding: 2px 8px">STAFF</span></div>
+<div style="min-height: 860px; background: var(--palette-white); color: var(--palette-night); font-family: 'Noto Sans JP', sans-serif">
+  <header style="background: var(--palette-night); color: var(--palette-white); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 32px">
+    <div style="font-family: Barlow, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .12em">CORRIDOR <span style="color: var(--palette-ice2)">COMPASS</span> <span style="margin-left: 6px; font-size: 12px; color: var(--palette-night); background: var(--palette-ice2); border-radius: 999px; padding: 2px 8px">STAFF</span></div>
     <nav aria-label="Staff pages" style="display: flex; flex-wrap: wrap; gap: 4px">
-      <a href="staff-floor.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Floor</a>
-      <a href="staff-markers.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Markers</a>
-      <a href="staff-exits.html" aria-current="page" style="padding: 10px 14px; border-radius: 10px; background: var(--cc-navy-2); color: var(--glacier-white); text-decoration: none; font-size: 14px; font-weight: 700">Exits</a>
-      <a href="staff-inspection.html" style="padding: 10px 14px; border-radius: 10px; color: var(--glacier-ice2); text-decoration: none; font-size: 14px">Inspection</a>
+      <a href="staff-floor.html" style="padding: 10px 14px; border-radius: 10px; color: var(--palette-ice2); text-decoration: none; font-size: 14px">Floor</a>
+      <a href="staff-markers.html" style="padding: 10px 14px; border-radius: 10px; color: var(--palette-ice2); text-decoration: none; font-size: 14px">Markers</a>
+      <a href="staff-exits.html" aria-current="page" style="padding: 10px 14px; border-radius: 10px; background: var(--cc-navy-2); color: var(--palette-white); text-decoration: none; font-size: 14px; font-weight: 700">Exits</a>
+      <a href="staff-inspection.html" style="padding: 10px 14px; border-radius: 10px; color: var(--palette-ice2); text-decoration: none; font-size: 14px">Inspection</a>
     </nav>
-    <span style="margin-left: auto; font-size: 12px; color: var(--glacier-ice2)">Demo: staff pages are open to everyone</span>
+    <span style="margin-left: auto; font-size: 12px; color: var(--palette-ice2)">Demo: staff pages are open to everyone</span>
   </header>
   <main style="max-width: 1216px; margin: 0 auto; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
     <div>
       <h1 style="margin: 0; font-size: 28px; font-weight: 700">Exits</h1>
-      <p style="margin: 4px 0 0; font-size: 14px; color: var(--glacier-blue)">Guests are shown the nearest open exit. If no exit is open, no direction is shown and guests see only the instruction to follow exit signs and staff.</p>
+      <p style="margin: 4px 0 0; font-size: 14px; color: var(--palette-blue)">Guests are shown the nearest open exit. If no exit is open, no direction is shown and guests see only the instruction to follow exit signs and staff.</p>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
       
@@ -39,13 +39,13 @@ a{color:#0e4a6b}a:hover{color:#061c30}
             </div>
             <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(15,110,78,.10); color: var(--cc-ok-l); font-size: 13px; font-weight: 700">Open</span>
           </div>
-          <div style="font-size: 14px; color: var(--glacier-blue)">West end, next to the elevator hall</div>
+          <div style="font-size: 14px; color: var(--palette-blue)">West end, next to the elevator hall</div>
           <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
             <legend style="font-size: 13px; font-weight: 500; margin-bottom: 6px">Can guests use this exit?</legend>
             <label style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--cc-ok-l); background: rgba(15,110,78,.08); font-size: 15px; font-weight: 700"><input type="radio" name="west" checked style="width: 18px; height: 18px; accent-color: var(--cc-ok-l)">Open</label>
             <label style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 2px solid rgba(14,74,107,.25); background: var(--cc-surface); font-size: 15px; font-weight: 700"><input type="radio" name="west" style="width: 18px; height: 18px; accent-color: var(--cc-danger-l)">Closed</label>
           </fieldset>
-          <div style="font-size: 13px; color: var(--glacier-blue)">Last changed: <span style="font-family: Barlow, sans-serif; font-weight: 600; color: var(--glacier-night)">Dec 26, 09:12</span></div>
+          <div style="font-size: 13px; color: var(--palette-blue)">Last changed: <span style="font-family: Barlow, sans-serif; font-weight: 600; color: var(--palette-night)">Dec 26, 09:12</span></div>
         </section>
       
         <section style="background: var(--cc-surface); border: 2px solid var(--cc-danger-l); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
@@ -56,23 +56,23 @@ a{color:#0e4a6b}a:hover{color:#061c30}
             </div>
             <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(180,35,35,.10); color: var(--cc-danger-l); font-size: 13px; font-weight: 700">Closed</span>
           </div>
-          <div style="font-size: 14px; color: var(--glacier-blue)">East end, past the framed painting</div>
+          <div style="font-size: 14px; color: var(--palette-blue)">East end, past the framed painting</div>
           <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
             <legend style="font-size: 13px; font-weight: 500; margin-bottom: 6px">Can guests use this exit?</legend>
             <label style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 2px solid rgba(14,74,107,.25); background: var(--cc-surface); font-size: 15px; font-weight: 700"><input type="radio" name="east" style="width: 18px; height: 18px; accent-color: var(--cc-ok-l)">Open</label>
             <label style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--cc-danger-l); background: rgba(180,35,35,.08); font-size: 15px; font-weight: 700"><input type="radio" name="east" checked style="width: 18px; height: 18px; accent-color: var(--cc-danger-l)">Closed</label>
           </fieldset>
-          <div style="font-size: 13px; color: var(--glacier-blue)">Last changed: <span style="font-family: Barlow, sans-serif; font-weight: 600; color: var(--glacier-night)">Dec 26, 08:40</span></div>
+          <div style="font-size: 13px; color: var(--palette-blue)">Last changed: <span style="font-family: Barlow, sans-serif; font-weight: 600; color: var(--palette-night)">Dec 26, 08:40</span></div>
         </section>
       
     </div>
-    <section aria-label="What guests see" style="background: var(--glacier-night); color: var(--glacier-white); border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
-      <h2 style="margin: 0; flex: 1 1 100%; font-size: 15px; font-family: Barlow, sans-serif; letter-spacing: .12em; color: var(--glacier-ice2)">WHAT A GUEST AT BAY 04 SEES NOW</h2>
-      <div style="flex: 1 1 280px; border: 2px solid var(--glacier-orange); border-radius: 14px; padding: 14px 16px">
-        <div style="color: var(--glacier-orange); font-weight: 700">Exit: Stair West · left · about 20 m</div>
+    <section aria-label="What guests see" style="background: var(--palette-night); color: var(--palette-white); border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+      <h2 style="margin: 0; flex: 1 1 100%; font-size: 15px; font-family: Barlow, sans-serif; letter-spacing: .12em; color: var(--palette-ice2)">WHAT A GUEST AT BAY 04 SEES NOW</h2>
+      <div style="flex: 1 1 280px; border: 2px solid var(--palette-orange); border-radius: 14px; padding: 14px 16px">
+        <div style="color: var(--palette-orange); font-weight: 700">Exit: Stair West · left · about 20 m</div>
         <div style="font-size: 13px; font-weight: 700; margin-top: 4px">Always follow the exit signs and staff instructions.</div>
       </div>
-      <p style="flex: 1 1 280px; margin: 0; font-size: 14px; line-height: 1.7; color: var(--glacier-ice2)">Stair East is closed, so guests on the east side are also sent west. The change time is shown to guests under the exit card.</p>
+      <p style="flex: 1 1 280px; margin: 0; font-size: 14px; line-height: 1.7; color: var(--palette-ice2)">Stair East is closed, so guests on the east side are also sent west. The change time is shown to guests under the exit card.</p>
     </section>
   </main>
 </div>

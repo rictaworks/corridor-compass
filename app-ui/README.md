@@ -1,6 +1,6 @@
 # app-ui: Corridor Compass mock
 
-Static HTML mock of every screen in `instructions.md` section 10.1, built on the MORVIX GLACIER design system. Open any file in a browser; there is no build step. Data on every screen is fictional (sample 2F corridor, Bays 01 to 10, rooms 201 to 220).
+Static HTML mock of every screen in `instructions.md` section 10.1, built on a shared design-token set. Open any file in a browser; there is no build step. Data on every screen is fictional (sample 2F corridor, Bays 01 to 10, rooms 201 to 220).
 
 The same design is on a Claude design canvas (private to the owner): https://claude.ai/artifact/JshJzkA5rMh1KkepsrdicE
 
@@ -22,8 +22,8 @@ The same design is on a Claude design canvas (private to the owner): https://cla
 
 ## Tokens
 
-- `tokens.css`: MORVIX GLACIER palette plus what this app adds (light theme roles, status colours). Mock pages use the palette variables.
-- `tokens.json`: MORVIX GLACIER tokens as exported from the design system (dark theme only, as in the source template).
+- `tokens.css`: palette plus what this app adds (light theme roles, status colours). Mock pages use the palette variables.
+- `tokens.json`: design tokens exported from the source design system (dark theme only, as in the source template).
 - Guest pages default to dark for dim corridors. Staff pages default to light.
 - Status always comes with a word, never colour alone: OK or Open, Check needed, Action needed or Closed, Not inspected.
 - Text contrast is 4.5:1 or more on its background in both themes (ratios are in `tokens.css` and `tokens.html`).

@@ -1,17 +1,17 @@
 /* Corridor Compass design tokens.
-   Base: MORVIX GLACIER design system (palette and type).
+   Base: shared palette and type tokens.
    Added for this app: light theme roles, status colours, surface-2.
    Contrast ratios are against the theme background (WCAG 2.1). */
 :root {
-  /* MORVIX GLACIER palette */
-  --glacier-white: #f4fafd;
-  --glacier-ice: #dceef6;
-  --glacier-ice2: #a9d6e5;
-  --glacier-blue: #0e4a6b;
-  --glacier-navy: #082b45;
-  --glacier-night: #061c30;
-  --glacier-orange: #ff7a45;
-  --glacier-orange-d: #e5622e;
+  /* Palette */
+  --palette-white: #f4fafd;
+  --palette-ice: #dceef6;
+  --palette-ice2: #a9d6e5;
+  --palette-blue: #0e4a6b;
+  --palette-navy: #082b45;
+  --palette-night: #061c30;
+  --palette-orange: #ff7a45;
+  --palette-orange-d: #e5622e;
 
   /* Added for Corridor Compass */
   --cc-navy-2: #0b3654;        /* dark surface 2 */
@@ -27,7 +27,7 @@
   --font-display: "Barlow", "Noto Sans JP", sans-serif;
   --font-body: "Noto Sans JP", sans-serif;
 
-  /* Shape (from MORVIX GLACIER) */
+  /* Shape */
   --radius-1: 12px;
   --radius-2: 18px;
   --radius-pill: 999px;
@@ -36,23 +36,23 @@
 
 /* Role tokens. Guest pages default to dark, staff pages to light. */
 [data-theme="dark"] {
-  --bg: var(--glacier-night);       /* text on bg: 16.4:1 */
-  --surface: var(--glacier-navy);
+  --bg: var(--palette-night);       /* text on bg: 16.4:1 */
+  --surface: var(--palette-navy);
   --surface-2: var(--cc-navy-2);
-  --text: var(--glacier-white);
-  --text-muted: var(--glacier-ice2); /* 11.1:1 */
-  --accent: var(--glacier-orange);   /* 6.7:1, exit and primary action */
-  --on-accent: var(--glacier-night); /* 6.7:1 */
+  --text: var(--palette-white);
+  --text-muted: var(--palette-ice2); /* 11.1:1 */
+  --accent: var(--palette-orange);   /* 6.7:1, exit and primary action */
+  --on-accent: var(--palette-night); /* 6.7:1 */
   --ok: var(--cc-ok-d); --caution: var(--cc-caution-d); --danger: var(--cc-danger-d); --none: var(--cc-none-d);
 }
 [data-theme="light"] {
-  --bg: var(--glacier-white);
+  --bg: var(--palette-white);
   --surface: var(--cc-surface);
-  --surface-2: var(--glacier-ice);
-  --text: var(--glacier-night);      /* 16.4:1 */
-  --text-muted: var(--glacier-blue); /* 9.0:1 */
-  --accent: var(--glacier-orange);   /* fill only on light; text uses --accent-text */
+  --surface-2: var(--palette-ice);
+  --text: var(--palette-night);      /* 16.4:1 */
+  --text-muted: var(--palette-blue); /* 9.0:1 */
+  --accent: var(--palette-orange);   /* fill only on light; text uses --accent-text */
   --accent-text: var(--cc-orange-text);
-  --on-accent: var(--glacier-night);
+  --on-accent: var(--palette-night);
   --ok: var(--cc-ok-l); --caution: var(--cc-caution-l); --danger: var(--cc-danger-l); --none: var(--cc-none-l);
 }
