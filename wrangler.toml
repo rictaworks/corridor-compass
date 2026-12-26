@@ -13,10 +13,9 @@ binding = "ASSETS"
 [triggers]
 crons = ["0 18 * * *"]
 
-# D1 binding. Replace the placeholder with the real database ID before deploy.
-# See DOCS/DEVELOPMENT.md for applying migrations.
+# D1 binding. See DOCS/DEVELOPMENT.md for applying migrations.
 [[d1_databases]]
 binding = "DB"
 database_name = "corridor-compass"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "6cdf866a-6b46-4ec0-935c-3ca06a545929"
 migrations_dir = "migrations"
