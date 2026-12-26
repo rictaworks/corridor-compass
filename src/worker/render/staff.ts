@@ -81,12 +81,20 @@ export function bayOptions(bays: ReadonlyArray<{ id: string; bayName: string }>)
   return bays.map((b) => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.bayName)}</option>`).join("");
 }
 
+// Each category has a tone and a word; the word is always shown.
+function categoryTone(category: string): string {
+  if (category === "ACTION_REQUIRED") return "cc-status--danger";
+  if (category === "CHECK_NEEDED") return "cc-status--warn";
+  if (category === "OK") return "cc-status--ok";
+  return "cc-status--muted";
+}
+
 export function summaryTable(rows: readonly InspectionSummary[], bayName: (id: string) => string, dict: Messages): string {
   if (rows.length === 0) return `<p>${escapeHtml(message(dict, "staff.inspection.none"))}</p>`;
   const body = rows
-    .map((r) => `<tr><td>${escapeHtml(bayName(r.nodeId))}</td><td>${escapeHtml(message(dict, `staff.category.${r.category}`))}</td></tr>`)
+    .map((r) => `<tr><td>${escapeHtml(bayName(r.nodeId))}</td><td><span class="cc-status ${categoryTone(r.category)}">${escapeHtml(message(dict, `staff.category.${r.category}`))}</span></td></tr>`)
     .join("");
-  return `<table><thead><tr><th>${escapeHtml(message(dict, "staff.inspection.bay"))}</th><th>${escapeHtml(message(dict, "staff.inspection.result"))}</th></tr></thead><tbody>${body}</tbody></table>`;
+  return `<table class="cc-inspection-summary"><thead><tr><th>${escapeHtml(message(dict, "staff.inspection.bay"))}</th><th>${escapeHtml(message(dict, "staff.inspection.result"))}</th></tr></thead><tbody>${body}</tbody></table>`;
 }
 
 export function printedAt(epochMs: number): string {

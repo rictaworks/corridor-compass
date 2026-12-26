@@ -285,3 +285,13 @@ describe("staff markers page (mock port)", () => {
     expect(html).toContain('<span class="cc-status cc-status--ok">Live</span>');
   });
 });
+
+describe("staff inspection page (mock port)", () => {
+  it("marks Inspection as the current page and shows each category as a badge with a word", async () => {
+    const s = await startSession();
+    const html = await (await app.request("/staff/inspection", { headers: { cookie: s.cookie } }, env)).text();
+    expect(html).toContain('<a href="/staff/inspection" aria-current="page">');
+    expect(html).toContain('<table class="cc-inspection-summary">');
+    expect(html).toContain('<span class="cc-status cc-status--muted">Not inspected</span>');
+  });
+});
