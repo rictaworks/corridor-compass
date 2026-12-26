@@ -5,10 +5,12 @@ import { registerGuestRoutes } from "./routes/guest";
 import { registerHomeRoutes } from "./routes/home";
 import { registerStaffRoutes } from "./routes/staff";
 import { endSession } from "./session";
+import { securityHeaders } from "./security-headers";
 
 // Worker entry.
 export const app = new Hono<AppEnv>();
 
+app.use("*", securityHeaders);
 app.use("*", sessionMiddleware);
 
 
