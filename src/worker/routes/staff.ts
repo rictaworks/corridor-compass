@@ -219,6 +219,8 @@ ${add}
 
   app.get("/staff/markers/print", async (c) => {
     const plan = await loadFloorPlan(c.env.DB, c.get("session").id);
+    // The code opens the sign page on the host that serves this print view.
+    const origin = new URL(c.req.url).origin;
     const cards = plan.markers
       .filter((m) => !m.retired)
       .map((m) => {
@@ -229,7 +231,7 @@ ${add}
         return `<article class="marker-card">
 <h2>${escapeHtml(location.bayName ?? "")}</h2>
 <p>${escapeHtml(message(messages, "marker.floor"))} ${escapeHtml(location.floorLabel)} · ${escapeHtml(message(messages, "staff.markers.printRooms"))}: ${escapeHtml(range(location.left))} / ${escapeHtml(range(location.right))}</p>
-${markerQrSvg(m.id)}
+${markerQrSvg(`${origin}/m/${m.id}`)}
 </article>`;
       })
       .join("");

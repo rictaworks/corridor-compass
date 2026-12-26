@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { DatabaseSync } from "node:sqlite";
 import { app } from "../../src/worker/index";
 import { createTestDatabase, type TestDatabase } from "./d1fake";
+import { markerQrSvg } from "../../src/worker/qr";
 
 let test: TestDatabase;
 let db: DatabaseSync;
@@ -138,6 +139,16 @@ describe("staff markers (S-02)", () => {
     const guest = await app.request(`/m/${id}`, { headers: { cookie: s.cookie } }, env);
     expect(guest.status).toBe(404);
     expect(await guest.text()).toContain("This sign is no longer in use.");
+  });
+
+  it("encodes the sign page URL of each live marker, built from the request origin", async () => {
+    const s = await startSession();
+    const html = await (await app.request("http://sign.example.test/staff/markers/print", { headers: { cookie: s.cookie } }, env)).text();
+    const ids = db.prepare("SELECT id FROM marker WHERE owner_session_id = ? AND retired = 0").all(s.sessionId).map((r) => String(r.id));
+    expect(ids).toHaveLength(10);
+    for (const id of ids) {
+      expect(html).toContain(markerQrSvg(`http://sign.example.test/m/${id}`));
+    }
   });
 
   it("prints a QR code for each live marker and none for retired ones", async () => {

@@ -22,7 +22,7 @@ Start at the Demo Home page (`/`). It shows the sample corridor. Each bay has a 
 
 ### Guest
 
-1. Open the sign page for your bay. In the demo, use the sign link on the Demo Home. Each QR code holds only the sign ID, so a standard camera app shows the ID instead of opening the page.
+1. Open a bay's sign page by scanning the QR code on the bay sign with a phone camera (no app is needed), or by using the sign link on the Demo Home in the demo.
 2. The sign page shows your floor, your bay, the room number range on each side, and the nearest available exit. The exit section always displays the safety notice.
 3. To find a room, type its number in "Room number" and select "Find room". The page shows the steps from the sign to the room. A room that does not exist shows "not found", and no other room is suggested.
 4. To reach the elevator hall, open "Go to a room or the elevator" and read "Route to the elevator hall".
@@ -31,7 +31,7 @@ Start at the Demo Home page (`/`). It shows the sample corridor. Each bay has a 
 
 1. **Floor** (`/staff/floor`): shows the number of nodes, edges, and rooms, and lists any defects. A floor with defects gives guests no route until the defects are fixed.
 2. **Markers** (`/staff/markers`): add a marker by choosing a bay and a facing direction in degrees (0 = north, 90 = east). The corridor must run to the left or right of the facing direction. Retire a marker with "Retire".
-3. **Print** (`/staff/markers/print`): shows one card per active marker, including the bay name, room ranges, and QR code. Print from your browser.
+3. **Print** (`/staff/markers/print`): the print view shows one card per active marker, with the bay name, room ranges, and the QR code. Print from your browser.
 4. **Exits** (`/staff/exits`): make an exit unavailable or available. Guests are then routed to the other exit.
 5. **Inspection** (`/staff/inspection`): record a check for a bay, including the lighting condition (normal or dimmed) and visibility (visible, partly visible, not visible). The summary lists each bay's status.
 6. **End demo**: select "End demo" on the Demo Home. All data for your session is removed, and a new session starts on your next visit.
