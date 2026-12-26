@@ -23,8 +23,8 @@
     "eslint": "^9.17.0",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.19.0",
-    "vitest": "^3.0.0",
-    "wrangler": "^3.100.0"
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
   },
   "engines": {
     "node": ">=22"
