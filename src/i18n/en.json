@@ -139,5 +139,16 @@
   "marker.exit.name": "Exit {number}",
   "marker.exit.about": "about {meters} m",
   "marker.exit.changedAt": "Exit status last updated by staff: {time}",
-  "marker.footer": "Left and right are as you face this sign. Your room number is not saved."
+  "marker.footer": "Left and right are as you face this sign. Your room number is not saved.",
+  "route.wayTo": "Path to room",
+  "route.firstStep": "First step",
+  "route.firstFace": "First, face this sign",
+  "route.steps": "Steps",
+  "route.destMeters": "about {meters} m",
+  "route.bays.one": "1 bay",
+  "route.bays.many": "{bays} bays",
+  "route.anotherRoom": "Another room",
+  "route.elevatorButton": "Elevator hall",
+  "route.floor": "Floor {floor}",
+  "route.goDirection": "Go {direction}"
 }

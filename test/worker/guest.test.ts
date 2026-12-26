@@ -36,6 +36,14 @@ function markerFor(sessionId: string, bayName: string): string {
 }
 
 describe("marker page (G-01, G-05, 10.1)", () => {
+  it("offers the light theme of the same marker page with ?theme=light", async () => {
+    const { cookie, sessionId } = await startSession();
+    const id = markerFor(sessionId, "Bay 01");
+    const light = await (await app.request(`/m/${id}?theme=light`, { headers: { cookie } }, env)).text();
+    expect(light).toContain('data-theme="light"');
+    expect(light).toContain('class="cc-bay"');
+  });
+
   it("uses the ported marker layout on the dark theme", async () => {
     const { cookie, sessionId } = await startSession();
     const id = markerFor(sessionId, "Bay 01");
@@ -166,7 +174,9 @@ describe("room route API (G-02, G-07, 10.2)", () => {
       env,
     );
     expect(response.status).toBe(200);
-    expect(await response.text()).toContain("Stand facing the sign, then go right.");
+    const html = await response.text();
+    expect(html).toContain("Go right");
+    expect(html).toContain("First, face this sign");
   });
 });
 

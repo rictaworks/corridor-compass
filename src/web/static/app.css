@@ -398,3 +398,164 @@ html[data-theme="dark"] body {
   line-height: 1.6;
   color: var(--text-muted);
 }
+
+/* ---- Route, state and route-form screens (ported from app-ui/route.html, states.html) ---- */
+.cc-back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.cc-floor {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.cc-dest {
+  padding: 0 20px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cc-dest-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cc-dest-room {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.cc-dest-meta {
+  text-align: right;
+}
+
+.cc-dest-meters {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.cc-dest-bays {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cc-first {
+  margin: 0 20px;
+  min-height: 150px;
+  box-sizing: border-box;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cc-first-kicker {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cc-first-main {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 14vw, 52px);
+  line-height: 1;
+  font-weight: 700;
+}
+
+.cc-route-steps {
+  list-style: none;
+  margin: 18px 20px 0;
+  padding: 0;
+}
+
+.cc-route-steps li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(169, 214, 229, 0.22);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cc-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.cc-route-actions {
+  margin: 16px 20px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cc-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cc-exit-small {
+  margin-top: auto;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  gap: 6px;
+}
+
+.cc-state {
+  margin: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cc-state-text {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.cc-page-title {
+  margin: 8px 20px 0;
+  font-size: 28px;
+}
+
+.cc-section-title {
+  margin: 20px 20px 0;
+  font-size: 18px;
+}
