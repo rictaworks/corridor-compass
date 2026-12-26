@@ -35,3 +35,10 @@ export async function loadFloorPlan(d1: D1Database, sessionId: string): Promise<
     exitStatuses: rows.exit_statuses.map((s) => ({ nodeId: s.node_id, available: s.available === 1, changedAt: s.changed_at })),
   };
 }
+
+// The live (not retired) marker ID of each node, if any. Used by the Home and staff plan tables.
+export function markerByNode(plan: FloorPlan): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const m of plan.markers) if (!m.retired && !map.has(m.nodeId)) map.set(m.nodeId, m.id);
+  return map;
+}

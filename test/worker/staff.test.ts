@@ -243,3 +243,35 @@ describe("staff chrome and exit cards (mock port, issue #41)", () => {
     expect(await response.text()).toContain('<span class="cc-status cc-status--danger">Unavailable</span>');
   });
 });
+
+describe("staff floor page (mock port, issue #43)", () => {
+  it("marks Floor as the current page in the staff header", async () => {
+    const s = await startSession();
+    const html = await (await app.request("/staff/floor", { headers: { cookie: s.cookie } }, env)).text();
+    expect(html).toContain('<a href="/staff/floor" aria-current="page">');
+  });
+
+  it("shows a status with a word, and the bays and rooms table", async () => {
+    const s = await startSession();
+    const html = await (await app.request("/staff/floor", { headers: { cookie: s.cookie } }, env)).text();
+    expect(html).toContain('class="cc-floor-status cc-floor-status--ok"');
+    expect(html).toContain('class="cc-plan"');
+  });
+});
+
+describe("floorStatus (issue #43)", () => {
+  it("shows the Action needed word and each defect when the floor has defects", async () => {
+    const { floorStatus } = await import("../../src/worker/render/staff");
+    const { messages } = await import("../../src/worker/i18n");
+    const html = floorStatus([{ code: "ISOLATED_NODE", subjectId: "n1" }] as never, messages);
+    expect(html).toContain('class="cc-floor-status cc-floor-status--attention"');
+    expect(html).toContain("Action needed");
+    expect(html).toContain("Node n1 is not joined to any edge.");
+  });
+
+  it("shows the no-defects line when the floor is clean", async () => {
+    const { floorStatus } = await import("../../src/worker/render/staff");
+    const { messages } = await import("../../src/worker/i18n");
+    expect(floorStatus([], messages)).toContain("No defects found.");
+  });
+});

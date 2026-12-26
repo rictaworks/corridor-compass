@@ -38,6 +38,15 @@ export function exitCard(
   return `<section class="cc-exit-card"><div class="cc-exit-head"><h2 class="cc-exit-name">${escapeHtml(view.name)}</h2><span class="cc-status ${tone}">${escapeHtml(label)}</span></div>${changed}<form method="post" action="/staff/exits/${escapeHtml(view.id)}" class="inline">${csrfFields(csrf, dict)}<input type="hidden" name="available" value="${view.toggleTo}"><button type="submit">${escapeHtml(view.toggleText)}</button></form></section>`;
 }
 
+// Floor status: a word and a tone, never colour alone. Defects are listed under the word.
+export function floorStatus(defects: readonly Defect[], dict: Messages): string {
+  if (defects.length === 0) {
+    return `<section class="cc-floor-status cc-floor-status--ok"><p><span class="cc-status cc-status--ok">${escapeHtml(message(dict, "staff.floor.noDefects"))}</span></p></section>`;
+  }
+  const items = defects.map((d) => `<li>${escapeHtml(message(dict, `defect.${d.code}`, { subject: d.subjectId }))}</li>`).join("");
+  return `<section class="cc-floor-status cc-floor-status--attention"><p><span class="cc-status cc-status--danger">${escapeHtml(message(dict, "staff.floor.actionNeeded"))}</span></p><ul class="defects">${items}</ul></section>`;
+}
+
 export function defectLines(defects: readonly Defect[], dict: Messages): string {
   if (defects.length === 0) return `<p>${escapeHtml(message(dict, "staff.floor.noDefects"))}</p>`;
   const items = defects.map((d) => `<li>${escapeHtml(message(dict, `defect.${d.code}`, { subject: d.subjectId }))}</li>`);
