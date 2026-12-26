@@ -75,7 +75,11 @@ function html(c: Context<AppEnv>, status: ErrorStatus | 200, title: string, body
 // Nearest usable exit for a sign, in the shape the screens use.
 function exitViewOf(markerId: string, plan: FloorPlan): MarkerView["exit"] {
   const exit = traced("guideToExit", () => guideToExit(markerId, plan));
-  if (!exit.ok) return { ok: false, text: renderError(exit.error, messages) };
+  if (!exit.ok) {
+    const text = renderError(exit.error, messages);
+    if (exit.error !== "EXIT_UNAVAILABLE") return { ok: false, text };
+    return { ok: false, text, title: messages["state.noExitTitle"] ?? "" };
+  }
   return {
     ok: true,
     lines: renderParts(exit.value.parts.filter((part) => part.kind !== "LAST_CHANGED"), messages),

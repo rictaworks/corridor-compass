@@ -245,3 +245,28 @@ describe("guest state headings (issue #51)", () => {
     expect(html).toContain('<h2 class="cc-state-title">No exit route shown</h2>');
   });
 });
+
+describe("no open exit on the route page (issue #53)", () => {
+  it("shows the No exit route shown heading when every exit is closed", async () => {
+    const { cookie, sessionId } = await startSession();
+    const id = markerFor(sessionId, "Bay 01");
+    const exits = db.prepare("SELECT id FROM node WHERE owner_session_id = ? AND kind = 'exit'").all(sessionId);
+    const csrf = ((await (await app.request("/api/session/csrf", { headers: { cookie } }, env)).json()) as { csrfToken: string }).csrfToken;
+    for (const row of exits) {
+      const res = await app.request(
+        `/api/staff/exits/${String(row.id)}`,
+        { method: "PUT", headers: { cookie, "content-type": "application/json", "x-csrf-token": csrf }, body: JSON.stringify({ available: false }) },
+        env,
+      );
+      expect(res.status).toBe(200);
+    }
+    const html = await (
+      await app.request(
+        `/m/${id}/route`,
+        { method: "POST", headers: { cookie, "content-type": "application/x-www-form-urlencoded" }, body: "roomNumber=203" },
+        env,
+      )
+    ).text();
+    expect(html).toContain('<h2 class="cc-state-title">No exit route shown</h2>');
+  });
+});
