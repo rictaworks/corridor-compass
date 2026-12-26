@@ -137,6 +137,14 @@ Merge is complete only when the PR is merged. An issue is not done until it is c
 - Environment setup, implementation, and debugging are separate issues.
 - Dependencies must point to earlier issues. No cycles.
 
+## UI reference (app-ui/)
+
+- `app-ui/` is the UI reference for all UI implementation and changes. Read `app-ui/README.md` first; it lists each screen and its URL.
+- Screens, layout, colours, and status wording follow `app-ui/` (tokens in `app-ui/tokens.css`). Do not invent a new layout when the mock has one.
+- The mock is static HTML and does not touch `src/`. Port it into `src/web/` and `src/worker/render/`.
+- Wording in the mock is draft. Final public-facing strings (screen text and error text) go in `src/i18n/en.json`. Gemini drafts them, and GPT fact-checks them (setup/Claude/ClaudeCode.md). Claude only organises the facts.
+- Status always comes with a word, not colour alone.
+
 ## Language
 
 - Web UI: English only.
