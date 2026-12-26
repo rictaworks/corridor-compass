@@ -213,7 +213,7 @@ ${csrfFields(csrf, messages)}
       c,
       message(messages, "staff.markers.title"),
       `<h1>${escapeHtml(message(messages, "staff.markers.title"))}</h1>
-<table><thead><tr><th>${escapeHtml(message(messages, "staff.markers.col.bay"))}</th><th>${escapeHtml(message(messages, "staff.markers.col.facing"))}</th><th>${escapeHtml(message(messages, "staff.markers.col.status"))}</th><th>${escapeHtml(message(messages, "staff.markers.col.action"))}</th></tr></thead><tbody>${rows}</tbody></table>
+<table class="cc-markers"><thead><tr><th>${escapeHtml(message(messages, "staff.markers.col.bay"))}</th><th>${escapeHtml(message(messages, "staff.markers.col.facing"))}</th><th>${escapeHtml(message(messages, "staff.markers.col.status"))}</th><th>${escapeHtml(message(messages, "staff.markers.col.action"))}</th></tr></thead><tbody>${rows}</tbody></table>
 <h2>${escapeHtml(message(messages, "staff.markers.add"))}</h2>
 ${add}
 <p><a href="/staff/markers/print">${escapeHtml(message(messages, "staff.markers.print"))}</a></p>`,
