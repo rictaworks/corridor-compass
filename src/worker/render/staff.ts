@@ -73,7 +73,8 @@ export function markerRow(
   const action = retired
     ? ""
     : `<form method="post" action="/staff/markers/${escapeHtml(id)}/retire" class="inline">${csrfFields(csrf, dict)}<button type="submit">${escapeHtml(message(dict, "staff.markers.retire"))}</button></form>`;
-  return `<tr><td>${escapeHtml(bayName)}</td><td>${facingDeg}</td><td>${escapeHtml(status)}</td><td>${action}</td></tr>`;
+  const tone = retired ? "cc-status--muted" : "cc-status--ok";
+  return `<tr><td>${escapeHtml(bayName)}</td><td>${facingDeg}</td><td><span class="cc-status ${tone}">${escapeHtml(status)}</span></td><td>${action}</td></tr>`;
 }
 
 export function bayOptions(bays: ReadonlyArray<{ id: string; bayName: string }>): string {

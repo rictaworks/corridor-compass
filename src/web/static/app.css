@@ -763,3 +763,7 @@ html[data-theme="dark"] body {
 .cc-floor-status { border-radius: 16px; padding: 16px 20px; border: 2px solid rgba(14, 74, 107, .18); background: var(--cc-surface); margin-bottom: 20px; }
 .cc-floor-status--attention { border-color: var(--cc-danger-l); }
 .cc-floor-status p { margin: 0 0 8px; }
+
+/* Markers (app-ui/staff-markers.html). */
+.cc-status--muted { background: rgba(14, 74, 107, .10); color: var(--palette-blue); }
+.cc-markers td, .cc-markers th { vertical-align: middle; }

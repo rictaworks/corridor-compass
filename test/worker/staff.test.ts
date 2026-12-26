@@ -275,3 +275,13 @@ describe("floorStatus (issue #43)", () => {
     expect(floorStatus([], messages)).toContain("No defects found.");
   });
 });
+
+describe("staff markers page (mock port)", () => {
+  it("marks Markers as the current page and shows live markers with a status word", async () => {
+    const s = await startSession();
+    const html = await (await app.request("/staff/markers", { headers: { cookie: s.cookie } }, env)).text();
+    expect(html).toContain('<a href="/staff/markers" aria-current="page">');
+    expect(html).toContain('<table class="cc-markers">');
+    expect(html).toContain('<span class="cc-status cc-status--ok">Live</span>');
+  });
+});
