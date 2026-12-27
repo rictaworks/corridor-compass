@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { runDailyReset } from "./cron";
 import { clearSessionCookie, guardWrites, sessionMiddleware, type AppEnv, type Env } from "./middleware";
+import { registerCommonRoutes } from "./routes/common";
 import { registerGuestRoutes } from "./routes/guest";
 import { registerHomeRoutes } from "./routes/home";
 import { registerStaffRoutes } from "./routes/staff";
@@ -20,6 +21,7 @@ app.get("/api/session/csrf", (c) => c.json({ csrfToken: c.get("session").csrfTok
 registerHomeRoutes(app);
 registerGuestRoutes(app);
 registerStaffRoutes(app);
+registerCommonRoutes(app);
 
 // End the demo: remove the session and everything it owns, then clear the cookie.
 // State-changing, so it needs the CSRF token and an empty honeypot (guardWrites).

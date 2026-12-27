@@ -1,0 +1,66 @@
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { DatabaseSync } from "node:sqlite";
+import { app } from "../../src/worker/index";
+import { createTestDatabase, type TestDatabase } from "./d1fake";
+
+let test: TestDatabase;
+let db: DatabaseSync;
+let env: { DB: TestDatabase["d1"] };
+
+beforeEach(() => {
+  test = createTestDatabase();
+  db = test.sqlite;
+  env = { DB: test.d1 };
+});
+
+afterEach(() => {
+  db.close();
+});
+
+describe("common demo UI (issue #65)", () => {
+  it("shows the amber demo banner and the back link on every page", async () => {
+    for (const path of ["/", "/about", "/legal"]) {
+      const html = await (await app.request(path, {}, env)).text();
+      expect(html).toContain('class="cc-demo-banner"');
+      expect(html).toContain("This is a demo version");
+      expect(html).toContain('href="https://rictaworks.jp/#demos"');
+    }
+  });
+
+  it("shows the fixed consultation button on every page", async () => {
+    const html = await (await app.request("/", {}, env)).text();
+    expect(html).toContain('<a class="cc-consult" href="https://rictaworks.jp/">Contact us for consultation</a>');
+  });
+
+  it("links the footer to the legal, about, and how-to pages", async () => {
+    const html = await (await app.request("/", {}, env)).text();
+    expect(html).toContain('<a href="/legal">Terms, disclaimer, and contact</a>');
+    expect(html).toContain('<a href="/lp">About this demo</a>');
+    expect(html).toContain('<a href="/manual">How to use</a>');
+  });
+
+  it("serves the legal page in English by default", async () => {
+    const response = await app.request("/legal", {}, env);
+    expect(response.status).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('lang="en"');
+    expect(html).toContain("<h1>Terms, disclaimer, and contact</h1>");
+    expect(html).toContain("info@rictaworks.jp");
+  });
+
+  it("serves the legal page in Japanese with ?lang=ja", async () => {
+    const html = await (await app.request("/legal?lang=ja", {}, env)).text();
+    expect(html).toContain('lang="ja"');
+    expect(html).toContain("<h1>利用規約・免責事項・お問い合わせ</h1>");
+    expect(html).toContain('class="cc-demo-banner"');
+    expect(html).toContain("これはデモ版です");
+  });
+
+  it("serves the about and how-to pages with their headings", async () => {
+    const about = await (await app.request("/lp", {}, env)).text();
+    expect(about).toContain("<h1>About this demo</h1>");
+    const manual = await (await app.request("/manual", {}, env)).text();
+    expect(manual).toContain("<h1>How to use</h1>");
+    expect(manual).toContain("End demo");
+  });
+});
