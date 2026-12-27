@@ -20,7 +20,7 @@ export function registerCommonRoutes(app: Hono<AppEnv>): void {
       const items = spec.paragraphs.map((key) => `<p>${escapeHtml(message(d, key))}</p>`).join("");
       const title = message(d, spec.title);
       const body = `<article class="cc-doc"><h1>${escapeHtml(title)}</h1>${items}</article>`;
-      return c.html(page(title, body, { theme: "light", lang }), 200);
+      return c.html(page(title, body, { theme: "dark", lang }), 200);
     });
   }
 }

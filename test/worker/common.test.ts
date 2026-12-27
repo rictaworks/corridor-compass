@@ -63,4 +63,18 @@ describe("common demo UI (issue #65)", () => {
     expect(manual).toContain("<h1>How to use</h1>");
     expect(manual).toContain("End demo");
   });
+
+  it("uses the dark theme on the legal, about, and how-to pages, as in the About mock", async () => {
+    for (const path of ["/legal", "/lp", "/manual"]) {
+      const html = await (await app.request(path, {}, env)).text();
+      expect(html).toContain('data-theme="dark"');
+    }
+  });
+
+  it("keeps the footer and back link on theme variables, not fixed light colors", async () => {
+    const css = await (await import("node:fs")).promises.readFile("src/web/static/app.css", "utf8");
+    const bar = css.slice(css.indexOf(".cc-demo-bar {"), css.indexOf(".cc-demo-bar {") + 400);
+    expect(bar).toContain("var(--text-muted)");
+    expect(bar).not.toContain("#0e4a6b");
+  });
 });
