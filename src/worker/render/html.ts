@@ -20,6 +20,8 @@ export function formatJst(epochMs: number): string {
 
 export type Theme = "dark" | "light";
 
+import { consultButton, demoBanner, demoBar, demoFooter } from "./common";
+
 // Guest pages default to dark (dim corridors); staff pages default to light (instructions 7).
 export function page(title: string, body: string, options: { theme?: Theme; lang?: string } = {}): string {
   const lang = options.lang ?? "en";
@@ -34,9 +36,13 @@ export function page(title: string, body: string, options: { theme?: Theme; lang
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
+${demoBanner(lang)}
+${demoBar(lang)}
 <main>
 ${body}
 </main>
+${demoFooter(lang)}
+${consultButton(lang)}
 </body>
 </html>`;
 }

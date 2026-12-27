@@ -779,3 +779,12 @@ html[data-theme="dark"] body {
 /* Room-not-found state: a way to try another room (app-ui/states.html). */
 .cc-state .cc-action { margin-top: 12px; }
 .cc-state-title { margin: 0 0 8px; font-size: 22px; font-weight: 700; }
+
+/* Common demo UI (demo-common-ui spec). Amber is a fixed notice color, text is always dark on it. */
+.cc-demo-banner { background: #ffc107; color: #061c30; font-size: 14px; font-weight: 600; padding: 8px 16px; text-align: center; }
+.cc-demo-bar { display: flex; justify-content: flex-end; padding: 8px 16px; border-bottom: 1px solid rgba(14, 74, 107, .2); }
+.cc-demo-bar a { color: #0e4a6b; font-size: 14px; text-decoration: none; padding-left: 12px; border-left: 1px solid rgba(14, 74, 107, .3); }
+.cc-demo-footer { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; padding: 20px 16px 96px; font-size: 13px; }
+.cc-demo-footer a { color: #0e4a6b; }
+.cc-consult { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 10; background: #ff7a45; color: #061c30; padding: 12px 18px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(6, 28, 48, .25); max-width: calc(100vw - 3rem); }
+.cc-doc { max-width: 680px; margin: 0 auto; padding: 24px 16px; line-height: 1.7; }
