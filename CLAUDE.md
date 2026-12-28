@@ -156,5 +156,5 @@ Subagent definitions live under `.claude/agents/` (implementer, tester, reviewer
 
 ## Contact and license
 
-- Contact: info@rictaworks.jp. Do not use personal names in contact fields.
+- Contact: set per deployment as CONTACT_EMAIL (see DOCS/deployment-config.md). Do not use personal names in contact fields.
 - License: MIT (`LICENSE`).
