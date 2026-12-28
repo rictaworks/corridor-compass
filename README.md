@@ -48,7 +48,7 @@ See [instructions.md](instructions.md) for the full specification.
 
 ## Contact
 
-info@rictaworks.jp
+The contact address is not stored in this repository. Each deployment sets it as `CONTACT_EMAIL`, and the /legal page shows it only when it is set. See [DOCS/deployment-config.md](DOCS/deployment-config.md).
 
 ## License
 

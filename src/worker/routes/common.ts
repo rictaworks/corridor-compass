@@ -12,12 +12,21 @@ const PAGES = {
   manual: { title: "manual.title", paragraphs: ["manual.step1", "manual.step2", "manual.step3", "manual.step4"] },
 } as const;
 
+// Shows the configured contact address, or "" when it is missing or not an email address.
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export function contactEmail(value: string | undefined): string {
+  if (value === undefined || value.length > 254 || !EMAIL_SHAPE.test(value)) return "";
+  return value;
+}
+
 export function registerCommonRoutes(app: Hono<AppEnv>): void {
   for (const [path, spec] of Object.entries(PAGES)) {
     app.get(`/${path}`, (c) => {
       const lang = c.req.query("lang") === "ja" ? "ja" : "en";
       const d = chromeMessages(lang);
-      const items = spec.paragraphs.map((key) => `<p>${escapeHtml(message(d, key))}</p>`).join("");
+      const params = { email: contactEmail(c.env.CONTACT_EMAIL) };
+      const keys = spec.paragraphs.filter((key) => key !== "legal.p4" || params.email !== "");
+      const items = keys.map((key) => `<p>${escapeHtml(message(d, key, params))}</p>`).join("");
       const title = message(d, spec.title);
       const body = `<article class="cc-doc"><h1>${escapeHtml(title)}</h1>${items}</article>`;
       return c.html(page(title, body, { theme: "dark", lang }), 200);
