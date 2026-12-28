@@ -105,7 +105,7 @@ describe("common demo UI (issue #65)", () => {
         const full = join(dir, name);
         return statSync(full).isDirectory() ? walk(full) : [full];
       });
-    const files = [...walk("src"), ...walk("app-ui"), "README.md"];
+    const files = [...walk("src"), ...walk("app-ui"), "README.md", "CLAUDE.md"];
     for (const f of files) expect(readFileSync(f, "utf8")).not.toContain("info@rictaworks.jp");
   });
 });
