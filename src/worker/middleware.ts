@@ -16,6 +16,8 @@ import {
 
 export interface Env {
   readonly DB: D1Database;
+  // Contact address for /legal. Set per deployment; the line is shown only when it is a valid address.
+  readonly CONTACT_EMAIL?: string;
 }
 
 export interface AppVariables {

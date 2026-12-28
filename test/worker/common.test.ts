@@ -45,7 +45,7 @@ describe("common demo UI (issue #65)", () => {
     const html = await response.text();
     expect(html).toContain('lang="en"');
     expect(html).toContain("<h1>Terms, disclaimer, and contact</h1>");
-    expect(html).toContain("info@rictaworks.jp");
+    expect(html).not.toContain("info@rictaworks.jp");
   });
 
   it("serves the legal page in Japanese with ?lang=ja", async () => {
@@ -76,5 +76,36 @@ describe("common demo UI (issue #65)", () => {
     const bar = css.slice(css.indexOf(".cc-demo-bar {"), css.indexOf(".cc-demo-bar {") + 400);
     expect(bar).toContain("var(--text-muted)");
     expect(bar).not.toContain("#0e4a6b");
+  });
+
+  it("shows no contact line when CONTACT_EMAIL is not set", async () => {
+    const html = await (await app.request("/legal", {}, env)).text();
+    expect(html).not.toContain("Contact the publisher");
+  });
+
+  it("shows the contact line from CONTACT_EMAIL when it is a valid address", async () => {
+    const withContact = { DB: test.d1, CONTACT_EMAIL: "contact@example.test" };
+    const html = await (await app.request("/legal", {}, withContact)).text();
+    expect(html).toContain("Contact the publisher at contact@example.test.");
+    const ja = await (await app.request("/legal?lang=ja", {}, withContact)).text();
+    expect(ja).toContain("お問い合わせは発行元 contact@example.test までご連絡ください。");
+  });
+
+  it("does not show a CONTACT_EMAIL that is not an email address", async () => {
+    const bad = { DB: test.d1, CONTACT_EMAIL: "not an address" };
+    const html = await (await app.request("/legal", {}, bad)).text();
+    expect(html).not.toContain("Contact the publisher");
+  });
+
+  it("keeps the contact address out of the repository source and docs", async () => {
+    const { readdirSync, readFileSync, statSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const walk = (dir: string): string[] =>
+      readdirSync(dir).flatMap((name) => {
+        const full = join(dir, name);
+        return statSync(full).isDirectory() ? walk(full) : [full];
+      });
+    const files = [...walk("src"), ...walk("app-ui"), "README.md"];
+    for (const f of files) expect(readFileSync(f, "utf8")).not.toContain("info@rictaworks.jp");
   });
 });
